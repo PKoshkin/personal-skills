@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ninja: готовка</title>
+<meta name="claude:search" content="Кухонная страница для мультиварки Ninja Foodi: пошаговый рецепт с отметками, таймерами на шагах и журналом готовки, плюс история прошлых блюд. Отмечаешь шаг, и его таймер запускается сам; отметки, таймеры и заметки сохраняются между визитами. Похоже на кухонный таймер, совмещённый с чек-листом рецепта.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&display=swap">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fff,#121416);--ink:light-dark(#15181b,#eceef0);--mute:light-dark(#5d6870,#9ba6ae);
+--line:light-dark(#e1e5e8,#2b3035);--soft:light-dark(#f3f5f6,#1b1f22);
+--body:#1e2327;--body-2:#2c3338;--on-body:#f4f6f7;--on-body-2:#c3cbd1;
+--hot:light-dark(#cf3c19,#ff6b47);--hot-soft:light-dark(#fdeee9,#331c16);--on-hot:#fff;
+--lcd:#0d1720;--lcd-ink:#a6dbff;
+--head:Archivo,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+.wrap{max-width:780px;margin:0 auto;padding:0 16px}
+.top{background:var(--body);color:var(--on-body);padding-top:18px}
+.dev{margin:0;font:600 13px/1.3 var(--head);color:var(--on-body-2)}
+h1{font:800 clamp(32px,6vw,44px)/1.05 var(--head);margin:6px 0}
+.sub{margin:0 0 6px;color:var(--on-body-2);font-size:15px}
+.tabs{display:flex;flex-wrap:wrap;gap:4px}
+.tabs button{appearance:none;background:none;border:0;border-bottom:3px solid transparent;color:var(--on-body-2);font:600 15px/1 var(--head);min-height:46px;padding:0 12px;cursor:pointer}
+.tabs button[aria-selected=true]{color:var(--on-body);border-bottom-color:var(--hot)}
+.tabs .tog{margin-left:auto}
+.tabs .tog[aria-pressed=true]{color:var(--on-body)}
+.bar{position:sticky;top:0;z-index:5;background:var(--body);box-shadow:0 1px 0 var(--body-2)}
+.bar .wrap{display:flex;gap:8px;overflow-x:auto;padding:8px 16px}
+.chip{flex:none;display:flex;gap:10px;align-items:center;min-height:42px;padding:0 14px;border:0;border-radius:999px;background:var(--body-2);color:var(--on-body);font-size:15px;cursor:pointer}
+.chip b{font:800 19px/1 var(--head);font-variant-numeric:tabular-nums}
+.chip.over{background:var(--hot);color:var(--on-hot)}
+.note{background:var(--soft);border-radius:12px;padding:12px 14px;margin:16px 0 0}
+.note .btn{margin-left:8px}
+.sec{border:1px solid var(--line);border-radius:12px;padding:0 14px;margin:16px 0 0}
+.sec summary{font:600 16px/1.2 var(--head);padding:14px 0;cursor:pointer}
+.sec p{margin:0 0 8px}.sec ul,.sec ol{margin:0 0 12px;padding-left:20px}
+.stage{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 10px;font:800 22px/1.2 var(--head);margin:32px 0 6px}
+.stage .when{font:600 13px/1 var(--head);color:var(--mute);background:var(--soft);border-radius:6px;padding:5px 8px}
+ol.steps{list-style:none;margin:0;padding:0}
+.step{display:grid;grid-template-columns:30px 26px minmax(0,1fr);gap:0 10px;padding:14px 10px;border-radius:12px;border-bottom:1px solid var(--line)}
+.step input{width:26px;height:26px;margin:1px 0 0;accent-color:var(--hot);cursor:pointer}
+.step input:disabled{cursor:default}
+.step .num{font:800 18px/1.5 var(--head);color:var(--mute);cursor:pointer}
+.step h3{font:600 17px/1.3 var(--head);margin:2px 0 6px}
+.step p{margin:0 0 6px}
+.step ul,.step ol{margin:2px 0 8px;padding-left:20px}
+.step.done .b,.step.done .num{opacity:.45}
+.step.cur{background:var(--hot-soft);border-bottom-color:transparent}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 6px}
+.tag{font:700 13px/1 system-ui;border-radius:6px;padding:4px 7px;background:var(--hot);color:var(--on-hot)}
+.tag.now{background:none;color:var(--hot);padding-left:0}
+.key{display:inline-block;font:700 .8em/1.2 system-ui;padding:.12em .42em;border:1px solid var(--line);border-bottom-width:2px;border-radius:6px;background:var(--soft);white-space:nowrap}
+.scr{display:inline-block;font:600 .88em/1.2 ui-monospace,Menlo,Consolas,monospace;background:var(--lcd);color:var(--lcd-ink);padding:.12em .42em;border-radius:5px;white-space:nowrap}
+.see{color:var(--mute);font-size:15px;margin:4px 0 6px}
+.warn{background:var(--soft);border-radius:10px;padding:10px 12px;margin:8px 0 4px;font-size:15px}
+.warn p{margin:0 0 4px}
+.tm{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:10px}
+.tt{font:800 32px/1 var(--head);font-variant-numeric:tabular-nums;color:var(--hot);margin-right:4px}
+.tl{color:var(--mute);font-size:14px;flex-basis:100%}
+.btn{min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);font-weight:600;font-size:15px;cursor:pointer}
+.btn.go{background:var(--hot);border-color:var(--hot);color:var(--on-hot)}
+.btn:disabled{opacity:.5;cursor:default}
+.ring .tt,.chip.ring{animation:pulse 1s steps(2) infinite}
+@keyframes pulse{50%{opacity:.35}}
+.jr{margin:44px 0 0}
+.jr h2{font:800 22px/1.2 var(--head);margin:0 0 10px}
+.nf{display:flex;gap:8px}
+.nf input{flex:1;min-height:44px;font-size:16px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+.log{list-style:none;margin:14px 0 0;padding:0}
+.log li{display:grid;grid-template-columns:48px minmax(0,1fr);gap:0 10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}
+.log li.day,.log li.empty{display:block;border:0}
+.log li.day{padding:18px 0 4px;font:600 13px/1 var(--head);color:var(--mute)}
+.log time{color:var(--mute);font-variant-numeric:tabular-nums}
+.log .k{font-weight:700;margin-right:6px}
+.log .x p{margin:0 0 4px}.log .x ul,.log .x ol{margin:0 0 4px;padding-left:18px}
+.log .sys{color:var(--mute)}
+.log .user .k,.log .feedback .k,.log .note .k{color:var(--hot)}
+.cooks{list-style:none;margin:20px 0 0;padding:0}
+.ck{display:grid;grid-template-columns:72px minmax(0,1fr);gap:2px 12px;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:14px 4px;cursor:pointer}
+.ck .d{grid-row:span 3;font:800 16px/1.3 var(--head);color:var(--hot)}
+.ck .t{font-weight:700}
+.ck .s,.ck .m{color:var(--mute);font-size:14px}
+.empty{color:var(--mute);padding:16px 0}
+.diag{margin:44px 0 64px;border-top:1px solid var(--line);padding-top:4px;color:var(--mute);font-size:15px}
+.diag summary{cursor:pointer;min-height:44px;display:flex;align-items:center}
+.diag dl{display:grid;grid-template-columns:72px minmax(0,1fr);gap:4px 10px;margin:8px 0 12px}
+.diag dd{margin:0;color:var(--ink)}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+<p class="dev">Ninja Foodi MAX · OL750</p>
+<h1 id="title">Готовка</h1>
+<p class="sub" id="sub">Загрузка…</p>
+<div class="tabs" role="tablist">
+<button type="button" id="tCook" role="tab" aria-selected="true">Готовка</button>
+<button type="button" id="tHist" role="tab" aria-selected="false">История</button>
+<button type="button" id="tVoice" class="tog" aria-pressed="false">Голос: выкл</button>
+</div>
+</div></header>
+<div class="bar" id="bar" hidden><div class="wrap" id="chips"></div></div>
+<main class="wrap">
+<p class="note" id="msg" hidden></p>
+<p class="note" id="snd" hidden>Нажми в любом месте страницы, чтобы таймеры звенели.</p>
+<p class="note" id="arch" hidden><span>Архив, только просмотр.</span><button type="button" class="btn" id="archB">К текущей готовке</button></p>
+<section id="vCook">
+<div id="secs"></div>
+<div id="steps"></div>
+<section class="jr" id="jr" hidden>
+<h2>Журнал</h2>
+<form class="nf" id="nf"><input id="ni" type="text" autocomplete="off" placeholder="Заметка: что видишь, что не так" aria-label="Заметка"><button type="submit" class="btn go" id="nb">Записать</button></form>
+<ol class="log" id="log"></ol>
+</section>
+</section>
+<section id="vHist" hidden>
+<ol class="cooks" id="cooks"></ol>
+</section>
+<details class="diag"><summary>Проверка звука, голоса и экрана</summary>
+<dl id="dg"></dl>
+<div class="row"><button type="button" class="btn" id="dBeep">Бип через 5 с</button><button type="button" class="btn" id="dSay">Голос сейчас</button><button type="button" class="btn" id="dSay5">Голос через 5 с</button><button type="button" class="btn" id="dWake">Не гасить экран</button></div>
+</details>
+</main>
+<!--RUNTIME-->
+<script>
+{
+const $ = (id) => document.getElementById(id);
+const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = String(txt); return e; };
+const pad = (n) => String(n).padStart(2, '0');
+const hm = (ms) => { const d = new Date(ms); return pad(d.getHours()) + ':' + pad(d.getMinutes()); };
+const MONTHS = ['янв', 'фев', 'мар', 'апр', 'мая', 'июн', 'июл', 'авг', 'сен', 'окт', 'ноя', 'дек'];
+const dayOf = (ms) => { const d = new Date(ms); return d.getDate() + ' ' + MONTHS[d.getMonth()] + ' ' + d.getFullYear(); };
+const dateText = (s) => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(s || ''); return m ? (+m[3]) + ' ' + MONTHS[+m[2] - 1] : String(s || ''); };
+const clock = (sec) => { const s = Math.max(0, Math.round(sec)); const h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), x = s % 60; return (h ? h + ':' + pad(m) : String(m)) + ':' + pad(x); };
+const num = (v) => String(v).replace('.', ',');
+const range = (t) => t.max ? num(t.min) + '–' + num(t.max) + ' мин' : (t.min < 1 ? Math.round(t.min * 60) + ' с' : num(t.min) + ' мин');
+const copy = (o) => JSON.parse(JSON.stringify(o || {}));
+const isObj = (v) => !!v && typeof v === 'object' && !Array.isArray(v);
+const merge = (a, b) => { const out = Object.assign({}, a); for (const k of Object.keys(b)) out[k] = isObj(b[k]) && isObj(out[k]) ? merge(out[k], b[k]) : b[k]; return out; };
+
+/* Recipe text is plain text with three marks: [[KEY]] a button, {{SCREEN}} what the display shows, **bold**.
+   Lines starting with "- " or "1. " are list items. Everything is built with textContent, never as markup. */
+const TOK = /(\[\[[^\]]+\]\]|\{\{[^}]+\}\}|\*\*[^*]+\*\*)/;
+function inline(parent, text) {
+  for (const part of String(text).split(TOK)) {
+    if (!part) continue;
+    if (part.startsWith('[[') && part.endsWith(']]')) parent.append(el('span', 'key', part.slice(2, -2)));
+    else if (part.startsWith('{{') && part.endsWith('}}')) parent.append(el('span', 'scr', part.slice(2, -2)));
+    else if (part.startsWith('**') && part.endsWith('**') && part.length > 4) parent.append(el('b', null, part.slice(2, -2)));
+    else parent.append(document.createTextNode(part));
+  }
+}
+function block(text) {
+  const frag = document.createDocumentFragment();
+  let list = null, kind = '';
+  for (const raw of String(text || '').split('\n')) {
+    const m = /^\s*(-|\d+[.)])\s+(.*)$/.exec(raw);
+    if (m) {
+      const k = m[1] === '-' ? 'ul' : 'ol';
+      if (!list || kind !== k) { list = el(k); kind = k; frag.append(list); }
+      const li = el('li'); inline(li, m[2]); list.append(li);
+    } else if (raw.trim()) { list = null; const p = el('p'); inline(p, raw.trim()); frag.append(p); }
+    else list = null;
+  }
+  return frag;
+}
+
+const S = {
+  db: null, tts: null, ready: false, current: null, viewing: null, follow: true, cooks: [], meta: null,
+  recipe: null, prog: {}, progExists: false, progLoaded: false, logs: {}, logExists: {}, logLoaded: false,
+  cookSubs: [], els: {}, chips: [], cur: null, scrolled: false, secOpen: {}, recipeJson: "",
+  known: new Set(), rang: new Set(), sched: new Map(), played: new Set(), actx: null, voice: false,
+};
+let store = null;
+try { store = window.localStorage; } catch (e) { store = null; }
+const lsGet = (k) => { try { return store ? store.getItem(k) : null; } catch (e) { return null; } };
+const lsSet = (k, v) => { try { if (store) store.setItem(k, v); } catch (e) { /* optional: only the voice switch is kept here */ } };
+S.voice = lsGet('ninja.voice') === '1';
+
+const diag = { db: 'ждём ответа', sound: 'выключен: нажми на страницу', voice: 'ждём ответа', wake: 'не проверяли' };
+function showDiag() {
+  const dl = $('dg'); dl.replaceChildren();
+  for (const [k, label] of [['db', 'База'], ['sound', 'Звук'], ['voice', 'Голос'], ['wake', 'Экран']]) dl.append(el('dt', null, label), el('dd', null, diag[k]));
+}
+let msgTimer = 0;
+function msg(text, ms) {
+  const m = $('msg'); clearTimeout(msgTimer);
+  m.hidden = !text; m.textContent = text || '';
+  if (text && ms) msgTimer = setTimeout(() => { m.hidden = true; }, ms);
+}
+
+/* Sound. Audio may start only after a tap, so the first tap anywhere unlocks it; every running timer's
+   three beeps are then scheduled ahead on the audio clock, which keeps time even when page timers sleep. */
+const audioOn = () => !!(S.actx && S.actx.state === 'running');
+function beepsAt(t) {
+  const a = S.actx, out = [];
+  for (let i = 0; i < 3; i++) {
+    const s = t + i * 0.5, o = a.createOscillator(), g = a.createGain();
+    o.type = 'sine'; o.frequency.value = 880;
+    g.gain.setValueAtTime(0.0001, s); g.gain.exponentialRampToValueAtTime(0.5, s + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, s + 0.38);
+    o.connect(g); g.connect(a.destination); o.start(s); o.stop(s + 0.4); out.push(o);
+  }
+  return out;
+}
+function audioReady() {
+  if (!audioOn()) return;
+  if (diag.sound.startsWith('выключен')) { diag.sound = 'включён'; showDiag(); }
+  schedule(); renderBanner();
+}
+function unlock() {
+  try {
+    if (!S.actx) {
+      const A = window.AudioContext || window.webkitAudioContext;
+      if (!A) { diag.sound = 'нет в этом браузере'; showDiag(); return; }
+      S.actx = new A();
+    }
+    if (S.actx.state !== 'running') S.actx.resume().then(audioReady, () => {}); else audioReady();
+  } catch (e) { diag.sound = 'ошибка: ' + ((e && e.name) || e); showDiag(); }
+  primeVoice(); keepAwake();
+}
+
+const endOf = (t) => t.start + ((t.sec || 0) + (t.add || 0)) * 1000;
+const readOnly = () => !S.db || !S.viewing || S.viewing !== S.current || (!!S.meta && S.meta.status === 'done');
+const loaded = () => S.progLoaded && S.logLoaded;
+function running() {
+  const out = [], r = S.recipe;
+  if (!r || !r.steps) return out;
+  for (const id of r.order || []) {
+    const st = r.steps[id], p = S.prog[id], t = p && p.timer;
+    if (st && st.timer && t && t.start && !t.stop) out.push({ id, st, t, end: endOf(t) });
+  }
+  return out;
+}
+function schedule() {
+  if (!audioOn()) return;
+  const now = Date.now(), want = new Set();
+  for (const x of running()) {
+    const key = x.id + '@' + x.end;
+    if (x.end > now + 300) {
+      want.add(key);
+      if (!S.sched.has(key)) { S.sched.set(key, beepsAt(S.actx.currentTime + (x.end - now) / 1000)); S.played.add(key); }
+    }
+  }
+  for (const [key, oscs] of S.sched) {
+    if (want.has(key) || S.rang.has(key)) continue;
+    for (const o of oscs) { try { o.stop(); o.disconnect(); } catch (e) { /* already stopped */ } }
+    S.sched.delete(key); S.played.delete(key);
+  }
+}
+/* A timer that had already run out when this page first saw it (the page was closed, or the change came
+   from another device) stays quiet. One changed here by a tap rings, even if −1 just made it run out. */
+function markKnown(local) {
+  const now = Date.now();
+  for (const x of running()) {
+    const key = x.id + '@' + x.end;
+    if (!S.known.has(key)) { S.known.add(key); if (!local && x.end <= now) S.rang.add(key); }
+  }
+}
+/* Voice: Claude's voice where the app offers it, else the browser's own (the phone app has no Claude voice). */
+const synth = ('speechSynthesis' in window && 'SpeechSynthesisUtterance' in window) ? window.speechSynthesis : null;
+const voiceOk = () => !!(S.tts || synth);
+function primeVoice() {
+  if (!synth || S.synthPrimed || !S.voice) return;
+  S.synthPrimed = true;
+  try { const u = new SpeechSynthesisUtterance(' '); u.volume = 0; synth.speak(u); } catch (e) { /* the first real phrase will try again */ }
+}
+async function say(text) {
+  if (S.tts) {
+    try { await S.tts.speak(text, { language: 'ru' }); return 'работает'; }
+    catch (e) {
+      if (e && e.code === 'invalid_argument') { try { await S.tts.speak(text); return 'работает'; } catch (e2) { /* the browser voice below */ } }
+    }
+  }
+  if (synth) {
+    try { synth.cancel(); const u = new SpeechSynthesisUtterance(text); u.lang = 'ru-RU'; synth.speak(u); return 'работает (голос браузера)'; }
+    catch (e) { return 'ошибка: ' + ((e && e.name) || e); }
+  }
+  return 'голоса нет';
+}
+function ring(x, key) {
+  if (!S.played.has(key) && audioOn()) beepsAt(S.actx.currentTime + 0.05);
+  S.played.add(key);
+  try { if (navigator.vibrate) navigator.vibrate([300, 150, 300]); } catch (e) { /* no vibration here */ }
+  if (S.voice) say(x.st.timer.alarm || ((x.st.timer.label || 'Таймер') + ': время вышло'));
+}
+/* The screen stays on while a timer runs; the store's page may not hold the lock in the background, so it is
+   taken again when the page comes back. */
+let wake = null, wakeBusy = false;
+async function keepAwake() {
+  const want = S.wakeManual || (!readOnly() && running().length > 0);
+  if (!navigator.wakeLock || wakeBusy) return;
+  wakeBusy = true;
+  try {
+    if (want && !wake && document.visibilityState === 'visible') {
+      wake = await navigator.wakeLock.request('screen');
+      wake.addEventListener('release', () => { wake = null; });
+      diag.wake = 'не гаснет, пока идут таймеры'; showDiag();
+    } else if (!want && wake) { const w = wake; wake = null; await w.release(); }
+  } catch (e) { diag.wake = 'нельзя: ' + ((e && (e.message || e.name)) || e); showDiag(); }
+  wakeBusy = false;
+}
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') keepAwake(); });
+function renderBanner() { $('snd').hidden = audioOn() || readOnly() || !running().length; }
+
+/* Writes: one at a time per document, as the store asks. */
+const chains = new Map();
+function serial(path, fn) {
+  const next = (chains.get(path) || Promise.resolve()).catch(() => {}).then(fn);
+  chains.set(path, next);
+  return next;
+}
+function failed(e) { msg('Не сохранилось (' + ((e && e.code) || 'ошибка') + '). Проверь интернет и повтори.', 8000); }
+function save(patches) {
+  const ref = S.db.doc('cooks/' + S.viewing + '/data/progress');
+  return serial(ref.path, async () => {
+    try {
+      if (S.progExists) await ref.update({ steps: patches });
+      else { await ref.set({ steps: copy(S.prog) }); S.progExists = true; }
+    } catch (e) { failed(e); }
+  });
+}
+function pageChunk() {
+  let n = 1;
+  for (const k of Object.keys(S.logs)) { const m = /^page-(\d+)$/.exec(k); if (m) n = Math.max(n, +m[1]); }
+  const c = S.logs['page-' + n];
+  return c && c.entries && Object.keys(c.entries).length >= 400 ? 'page-' + (n + 1) : 'page-' + n;
+}
+function addLog(kind, text, step) {
+  if (!S.db || !S.viewing) return;
+  const id = Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+  const entry = { at: Date.now(), kind, text: String(text).slice(0, 4000) };
+  if (step) entry.step = step;
+  const chunk = pageChunk(), ref = S.db.doc('cooks/' + S.viewing + '/log/' + chunk);
+  S.logs[chunk] = merge(S.logs[chunk] || {}, { entries: { [id]: entry } });
+  renderLog();
+  return serial(ref.path, async () => {
+    try {
+      if (S.logExists[chunk]) await ref.update({ entries: { [id]: entry } });
+      else { await ref.set({ entries: { [id]: entry } }); S.logExists[chunk] = true; }
+    } catch (e) { failed(e); }
+  });
+}
+
+/* Apply locally at once, then save: patches is {stepId: fields}, merged into the progress document. */
+function commit(patches) {
+  for (const id of Object.keys(patches)) S.prog[id] = merge(S.prog[id] || {}, patches[id]);
+  markKnown(true); patchSteps(); renderBar(); schedule(); renderBanner();
+  save(patches); keepAwake();
+}
+const isRunning = (p) => !!(p && p.timer && p.timer.start && !p.timer.stop);
+function onCheck(id, on) {
+  if (readOnly() || !loaded()) { patchSteps(); return; }
+  const r = S.recipe, st = r.steps[id], e = S.els[id], now = Date.now(), p = S.prog[id] || {};
+  const run = isRunning(p), patches = { [id]: { done: on, at: on ? now : null } };
+  let note = 'шаг ' + e.n + (st.title ? ' — ' + st.title : '');
+  if (on && st.timer && st.timer.kind !== 'action' && !run) {
+    patches[id].timer = { start: now, sec: Math.round(st.timer.min * 60), add: 0, stop: null };
+    note += '; таймер ' + range(st.timer);
+  }
+  /* Unticking stops the step's timer; so does ticking a step whose timer measures the action itself. */
+  if (run && (!on || st.timer.kind === 'action')) { patches[id].timer = { stop: now }; note += '; таймер остановлен'; }
+  /* A step that redoes an earlier one (a restarted program) names it in timer.replaces: its tick stops that timer. */
+  if (on) replaced(st, id, now, patches, (t) => { note += t; });
+  /* A timer that has already rung is over once a later step is ticked. */
+  if (on) {
+    const order = r.order || [], at = order.indexOf(id);
+    for (const x of running()) {
+      if (x.id !== id && x.end <= now && order.indexOf(x.id) < at) {
+        patches[x.id] = { timer: { stop: now } };
+        note += '; таймер шага ' + S.els[x.id].n + ' остановлен';
+      }
+    }
+  }
+  commit(patches); addLog(on ? 'check' : 'uncheck', note, id);
+}
+function replaced(st, id, now, patches, say) {
+  const old = st.timer && st.timer.replaces;
+  if (!old || old === id || !isRunning(S.prog[old])) return;
+  patches[old] = { timer: { stop: now } };
+  say('; таймер шага ' + (S.els[old] ? S.els[old].n : old) + ' остановлен');
+}
+function startTimer(id) {
+  if (readOnly() || !loaded()) return;
+  const st = S.recipe.steps[id], now = Date.now();
+  const patches = { [id]: { timer: { start: now, sec: Math.round(st.timer.min * 60), add: 0, stop: null } } };
+  let note = 'шаг ' + S.els[id].n + ': старт, ' + range(st.timer);
+  replaced(st, id, now, patches, (t) => { note += t; });
+  commit(patches);
+  addLog('timer', note, id);
+}
+function adjust(id, d) {
+  const t = (S.prog[id] || {}).timer;
+  if (!t || readOnly() || !loaded()) return;
+  commit({ [id]: { timer: { add: (t.add || 0) + d } } });
+  addLog('timer', 'шаг ' + S.els[id].n + ': ' + (d > 0 ? '+' : '−') + Math.abs(d / 60) + ' мин', id);
+}
+function stopTimer(id) {
+  if (readOnly() || !loaded()) return;
+  commit({ [id]: { timer: { stop: Date.now() } } });
+  addLog('timer', 'шаг ' + S.els[id].n + ': остановлен', id);
+}
+
+/* Rebuilding the steps must not move the page: keep the first visible step where it was on screen. */
+function keepScroll(fn) {
+  let anchor = null, top = 0;
+  for (const id in S.els) { const r = S.els[id].li.getBoundingClientRect(); if (r.bottom > 0) { anchor = id; top = r.top; break; } }
+  const y = window.scrollY;
+  fn();
+  const e = anchor && S.els[anchor];
+  if (e) window.scrollTo(0, window.scrollY + e.li.getBoundingClientRect().top - top);
+  else window.scrollTo(0, y);
+}
+function buildSteps() {
+  const box = $('steps'), secs = $('secs');
+  box.replaceChildren(); secs.replaceChildren(); S.els = {};
+  const r = S.recipe;
+  if (!r) return;
+  if (r.intro) { const p = el('p', 'see'); inline(p, r.intro); secs.append(p); }
+  for (const s of r.sections || []) {
+    const d = el('details', 'sec'), key = s.id || s.title;
+    d.open = key in S.secOpen ? S.secOpen[key] : !!s.open;
+    d.addEventListener('toggle', () => { S.secOpen[key] = d.open; });
+    d.append(el('summary', null, s.title || '')); d.append(block(s.text)); secs.append(d);
+  }
+  const stages = {};
+  for (const s of r.stages || []) stages[s.id] = s;
+  let stage, list = null, n = 0;
+  for (const id of r.order || []) {
+    const st = r.steps && r.steps[id];
+    if (!st) continue;
+    n++;
+    if (!list || st.stage !== stage) {
+      stage = st.stage;
+      const sg = stages[stage];
+      if (sg) { const h = el('h2', 'stage'); if (sg.time) h.append(el('span', 'when', sg.time)); h.append(document.createTextNode(sg.title || '')); box.append(h); }
+      list = el('ol', 'steps'); box.append(list);
+    }
+    const li = el('li', 'step'); li.id = 'step-' + id;
+    const cb = el('input'); cb.type = 'checkbox'; cb.id = 'cb-' + id; cb.setAttribute('aria-label', 'Шаг ' + n);
+    const lab = el('label', 'num', n); lab.htmlFor = cb.id;
+    const b = el('div', 'b'), tags = el('div', 'tags'), tNow = el('span', 'tag now', 'сейчас');
+    const chg = r.rev > 1 && (st.rev || 1) === r.rev;
+    tags.append(tNow); if (chg) tags.append(el('span', 'tag', 'изменено'));
+    b.append(tags);
+    if (st.title) b.append(el('h3', null, st.title));
+    b.append(block(st.text));
+    if (st.see) { const d = el('div', 'see'); d.append(block(st.see)); b.append(d); }
+    if (st.warn) { const d = el('div', 'warn'); d.append(block(st.warn)); b.append(d); }
+    const e = { li, cb, n, tags, tNow, chg };
+    if (st.timer) {
+      const tm = el('div', 'tm'), tt = el('span', 'tt'), tl = el('span', 'tl');
+      const go = el('button', 'btn go', 'Старт · ' + range(st.timer)), mi = el('button', 'btn', '−1'), pl = el('button', 'btn', '+1'), sp = el('button', 'btn', 'Стоп');
+      for (const x of [go, mi, pl, sp]) x.type = 'button';
+      mi.setAttribute('aria-label', 'Убавить минуту'); pl.setAttribute('aria-label', 'Добавить минуту'); sp.setAttribute('aria-label', 'Остановить таймер');
+      mi.title = 'Убавить минуту'; pl.title = 'Добавить минуту';
+      go.addEventListener('click', () => startTimer(id));
+      mi.addEventListener('click', () => adjust(id, -60));
+      pl.addEventListener('click', () => adjust(id, 60));
+      sp.addEventListener('click', () => stopTimer(id));
+      tm.append(tt, go, mi, pl, sp, tl);
+      Object.assign(e, { tm, tt, tl, go, mi, pl, sp });
+    }
+    li.append(cb, lab, b);
+    if (e.tm) li.append(e.tm);
+    list.append(li); S.els[id] = e;
+    cb.addEventListener('change', () => onCheck(id, cb.checked));
+  }
+}
+function patchSteps() {
+  const r = S.recipe;
+  if (!r) return;
+  const ro = readOnly(), off = ro || !loaded(), now = Date.now();
+  let cur = null;
+  for (const id of r.order || []) {
+    const e = S.els[id];
+    if (!e) continue;
+    const p = S.prog[id] || {}, done = !!p.done;
+    e.cb.checked = done; e.cb.disabled = off;
+    e.li.classList.toggle('done', done);
+    const isCur = !ro && !done && !cur;
+    if (isCur) cur = id;
+    e.li.classList.toggle('cur', isCur); e.tNow.hidden = !isCur; e.tags.hidden = !isCur && !e.chg;
+    if (e.tm) patchTimer(id, e, p, now, off);
+  }
+  S.cur = cur;
+}
+function patchTimer(id, e, p, now, off) {
+  const tmr = S.recipe.steps[id].timer, t = p.timer, run = !!(t && t.start && !t.stop);
+  e.go.hidden = run || tmr.kind !== 'action' || !!p.done; e.go.disabled = off;
+  e.mi.hidden = e.pl.hidden = e.sp.hidden = !run;
+  e.mi.disabled = e.pl.disabled = e.sp.disabled = off;
+  e.tt.hidden = !run;
+  if (!run) {
+    e.li.classList.remove('ring');
+    if (t && t.start && t.stop) e.tl.textContent = 'Таймер остановлен через ' + clock((t.stop - t.start) / 1000) + '.';
+    else e.tl.textContent = tmr.kind === 'action' ? 'Нажми «Старт», когда начнёшь; галочку поставь, когда закончишь.' : 'Таймер ' + range(tmr) + ' запустится, когда отметишь шаг.';
+  }
+  tickTimer(id, e, now);
+}
+function tickTimer(id, e, now) {
+  const t = (S.prog[id] || {}).timer;
+  if (!e.tm || !t || !t.start || t.stop || !S.recipe.steps[id]) return;
+  const tmr = S.recipe.steps[id].timer, end = endOf(t), left = (end - now) / 1000;
+  if (left > 0) {
+    e.tt.textContent = clock(left);
+    e.tl.textContent = (tmr.label ? tmr.label + ': ' : '') + 'сигнал около ' + hm(end) + '.';
+    e.li.classList.remove('ring');
+  } else {
+    e.tt.textContent = '+' + clock(-left);
+    e.tl.textContent = tmr.max ? 'Пора проверить. Верхняя граница — ' + num(tmr.max) + ' мин.' : 'Время вышло.';
+    e.li.classList.add('ring');
+  }
+}
+function renderBar() {
+  const box = $('chips'), list = readOnly() ? [] : running();
+  box.replaceChildren(); S.chips = []; $('bar').hidden = !list.length;
+  for (const x of list) {
+    const c = el('button', 'chip'), tt = el('b'), e = S.els[x.id];
+    c.type = 'button';
+    c.append(el('span', null, x.st.timer.label || ('Шаг ' + (e ? e.n : ''))), tt);
+    c.addEventListener('click', () => { const f = S.els[x.id]; if (f) window.scrollTo({ top: f.li.getBoundingClientRect().top + window.scrollY - 90, behavior: 'smooth' }); });
+    box.append(c); S.chips.push({ c, tt, x });
+  }
+  tickChips(Date.now());
+}
+function tickChips(now) {
+  for (const ch of S.chips) {
+    const left = (ch.x.end - now) / 1000;
+    ch.tt.textContent = left > 0 ? clock(left) : '+' + clock(-left);
+    ch.c.classList.toggle('over', left <= 0);
+    ch.c.classList.toggle('ring', left <= 0 && left > -60);
+  }
+}
+function tick() {
+  const now = Date.now();
+  if (!readOnly()) {
+    for (const x of running()) {
+      const key = x.id + '@' + x.end;
+      if (x.end <= now && !S.rang.has(key)) { S.rang.add(key); ring(x, key); }
+    }
+  }
+  for (const id in S.els) tickTimer(id, S.els[id], now);
+  tickChips(now);
+}
+
+const KIND = { check: 'Отмечен', uncheck: 'Снят', timer: 'Таймер', note: 'Заметка', user: 'Ты', claude: 'Claude', change: 'Рецепт', feedback: 'Фидбек' };
+const SYS = new Set(['check', 'uncheck', 'timer']);
+function renderLog() {
+  const ol = $('log'), all = [];
+  ol.replaceChildren();
+  for (const c of Object.values(S.logs)) for (const en of Object.values((c && c.entries) || {})) if (en && en.at) all.push(en);
+  all.sort((a, b) => b.at - a.at);
+  let day = '';
+  for (const en of all) {
+    const d = dayOf(en.at);
+    if (d !== day) { day = d; ol.append(el('li', 'day', d)); }
+    const li = el('li', String(en.kind || '') + (SYS.has(en.kind) ? ' sys' : ''));
+    const tm = el('time', null, hm(en.at)); tm.dateTime = new Date(en.at).toISOString();
+    const x = el('div', 'x'), first = el('p'), lines = String(en.text || '').split('\n');
+    first.append(el('span', 'k', KIND[en.kind] || en.kind || ''));
+    inline(first, lines[0]);
+    if (en.photos) first.append(el('span', 'sys', ' · фото: ' + en.photos));
+    x.append(first);
+    if (lines.length > 1) x.append(block(lines.slice(1).join('\n')));
+    li.append(tm, x); ol.append(li);
+  }
+  if (!all.length) ol.append(el('li', 'empty', 'Пока пусто. Здесь будут отметки, таймеры, твои заметки и заметки Claude.'));
+}
+const STATUS = { cooking: 'готовится', planned: 'запланировано', done: 'приготовлено', test: 'тест' };
+function renderHist() {
+  const ol = $('cooks');
+  ol.replaceChildren();
+  /* Page tests are not dishes: History shows one only while it is open or current. */
+  const list = S.cooks.filter((c) => c.status !== 'test' || c.id === S.current || c.id === S.viewing);
+  if (!list.length) { ol.append(el('li', 'empty', S.db ? 'Пока пусто.' : 'История появится, когда страница подключится к базе.')); return; }
+  for (const c of list) {
+    const li = el('li'), b = el('button', 'ck');
+    b.type = 'button';
+    b.append(el('span', 'd', dateText(c.date)), el('span', 't', c.title || c.id), el('span', 's', (STATUS[c.status] || c.status || '') + (c.id === S.current ? ' · сейчас' : '')));
+    if (c.summary) b.append(el('span', 'm', c.summary));
+    b.addEventListener('click', () => { S.follow = c.id === S.current; openCook(c.id); show('cook'); window.scrollTo(0, 0); });
+    li.append(b); ol.append(li);
+  }
+}
+function renderHead() {
+  const m = S.meta, bits = [];
+  $('title').textContent = m && m.title ? m.title : 'Готовка';
+  if (m && m.date) bits.push(dateText(m.date));
+  if (m && m.status) bits.push(STATUS[m.status] || m.status);
+  if (S.recipe && S.recipe.rev > 1) bits.push('рецепт v' + S.recipe.rev);
+  $('sub').textContent = bits.join(' · ');
+  $('arch').hidden = !(S.viewing && S.viewing !== S.current);
+  $('archB').hidden = !S.current;
+}
+function patchForm() { const off = readOnly() || !loaded(); $('ni').disabled = off; $('nb').disabled = off; }
+function show(v) {
+  $('vCook').hidden = v !== 'cook'; $('vHist').hidden = v !== 'hist';
+  $('tCook').setAttribute('aria-selected', String(v === 'cook'));
+  $('tHist').setAttribute('aria-selected', String(v === 'hist'));
+}
+function setVoice() { const b = $('tVoice'); b.textContent = 'Голос: ' + (S.voice ? 'вкл' : 'выкл'); b.setAttribute('aria-pressed', String(S.voice)); }
+function scrollOnce() {
+  if (S.scrolled || !S.recipe || !S.progLoaded || S.viewing !== S.current || !S.cur) return;
+  const e = S.els[S.cur];
+  if (!e) return;
+  S.scrolled = true;
+  const y = e.li.getBoundingClientRect().top + window.scrollY - 120;
+  if (y > 240) window.scrollTo(0, y);
+}
+function dbError(e) {
+  if (e && e.code === 'revoked') msg('Связь с базой потеряна. Открой страницу позже ещё раз.');
+  else msg('Ошибка базы: ' + ((e && e.code) || 'неизвестная') + '.');
+}
+function openCook(id) {
+  if (!S.db) return;
+  for (const u of S.cookSubs) { try { u(); } catch (e) { /* already closed */ } }
+  S.cookSubs = [];
+  Object.assign(S, { viewing: id, recipe: null, recipeJson: '', secOpen: {}, prog: {}, progExists: false, progLoaded: false, logs: {}, logExists: {}, logLoaded: false, scrolled: false, cur: null });
+  S.meta = S.cooks.find((c) => c.id === id) || null;
+  buildSteps(); renderHead(); renderLog(); renderBar(); patchForm(); renderBanner();
+  $('jr').hidden = false;
+  const base = 'cooks/' + id;
+  S.cookSubs.push(S.db.doc(base + '/data/recipe').onSnapshot((s) => {
+    if (S.viewing !== id) return;
+    if (!s.exists) { if (!s.metadata.fromCache) { S.recipe = null; buildSteps(); msg('У этого блюда нет рецепта.'); } return; }
+    const body = s.data(), json = JSON.stringify(body);
+    if (json === S.recipeJson) return;
+    const prev = S.recipe ? S.recipe.rev : 0;
+    S.recipe = body; S.recipeJson = json;
+    keepScroll(() => { buildSteps(); markKnown(); patchSteps(); renderHead(); renderBar(); });
+    schedule(); renderBanner(); scrollOnce();
+    if (prev && S.recipe.rev > prev) msg('Рецепт обновлён: изменённые шаги отмечены.', 8000);
+  }, dbError));
+  S.cookSubs.push(S.db.doc(base + '/data/progress').onSnapshot((s) => {
+    if (S.viewing !== id) return;
+    if (s.exists) { S.prog = copy((s.data() || {}).steps); S.progExists = true; S.progLoaded = true; }
+    else if (!s.metadata.fromCache) { S.prog = {}; S.progExists = false; S.progLoaded = true; }
+    markKnown(); patchSteps(); renderBar(); schedule(); renderBanner(); patchForm(); scrollOnce();
+  }, dbError));
+  S.cookSubs.push(S.db.collection(base + '/log').onSnapshot((qs) => {
+    if (S.viewing !== id) return;
+    S.logs = {}; S.logExists = {};
+    for (const d of qs.docs) { S.logs[d.id] = d.data(); S.logExists[d.id] = true; }
+    if (!qs.metadata.fromCache) S.logLoaded = true;
+    renderLog(); patchSteps(); patchForm();
+  }, dbError));
+}
+function showEmpty() {
+  if (S.viewing) return;
+  $('secs').replaceChildren();
+  $('steps').replaceChildren(el('p', 'empty', 'Сейчас ничего не готовится. Попроси Claude составить рецепт, и он появится здесь. Прошлые блюда во вкладке «История».'));
+  $('jr').hidden = true; $('sub').textContent = '';
+}
+function start() {
+  const t0 = setTimeout(() => { if (!S.ready) msg('База пока не отвечает. Проверь интернет, страница продолжит ждать.'); }, 10000);
+  S.db.doc('app/state').onSnapshot((s) => {
+    const cur = s.exists ? ((s.data() || {}).current || null) : null;
+    if (s.metadata.fromCache && !cur) return;
+    if (!S.ready) { S.ready = true; clearTimeout(t0); diag.db = 'работает'; showDiag(); if ($('msg').textContent.startsWith('База пока')) msg(''); }
+    S.current = cur;
+    if (cur && (S.follow || !S.viewing) && cur !== S.viewing) openCook(cur);
+    else { renderHead(); renderHist(); patchSteps(); patchForm(); renderBar(); }
+    if (!cur) showEmpty();
+  }, (e) => { clearTimeout(t0); diag.db = 'ошибка: ' + ((e && e.code) || e); showDiag(); dbError(e); });
+  S.db.collection('cooks').orderBy('date', 'desc').onSnapshot((qs) => {
+    S.cooks = qs.docs.map((d) => Object.assign({}, d.data(), { id: d.id }));
+    S.meta = S.cooks.find((c) => c.id === S.viewing) || null;
+    renderHead(); renderHist(); patchSteps(); patchForm(); renderBar();
+  }, dbError);
+}
+
+document.addEventListener('pointerdown', unlock, true);
+document.addEventListener('keydown', unlock, true);
+$('tCook').addEventListener('click', () => show('cook'));
+$('tHist').addEventListener('click', () => show('hist'));
+$('archB').addEventListener('click', () => { S.follow = true; if (S.current) openCook(S.current); });
+$('tVoice').addEventListener('click', async () => {
+  S.voice = !S.voice; lsSet('ninja.voice', S.voice ? '1' : '0'); setVoice();
+  if (S.voice) { const r = await say('Голос включён'); diag.voice = r; showDiag(); if (!r.startsWith('работает')) msg('Голос недоступен: ' + r + '.', 6000); }
+});
+$('nf').addEventListener('submit', (ev) => {
+  ev.preventDefault();
+  const v = $('ni').value.trim();
+  if (!v || readOnly() || !loaded()) return;
+  addLog('note', v); $('ni').value = '';
+});
+$('dBeep').addEventListener('click', () => {
+  unlock();
+  setTimeout(() => {
+    if (audioOn()) { beepsAt(S.actx.currentTime + 5); diag.sound = 'включён; бип через 5 с'; }
+    else diag.sound = 'не включился: ' + (S.actx ? S.actx.state : 'нет');
+    showDiag();
+  }, 100);
+});
+$('dSay').addEventListener('click', async () => { diag.voice = await say('Проверка голоса. Баклажаны: пора проверить.'); showDiag(); });
+$('dSay5').addEventListener('click', () => {
+  diag.voice = 'скажу через 5 с'; showDiag();
+  setTimeout(async () => { diag.voice = 'через 5 с: ' + await say('Прошло пять секунд. Так звучит конец таймера.'); showDiag(); }, 5000);
+});
+$('dWake').addEventListener('click', async () => {
+  if (!navigator.wakeLock) { diag.wake = 'нельзя: нет в этом браузере'; showDiag(); return; }
+  S.wakeManual = true; await keepAwake();
+  if (wake) { diag.wake = 'не погаснет, пока страница открыта'; showDiag(); }
+});
+
+showDiag(); setVoice(); renderHist(); renderLog();
+setInterval(tick, 500);
+const C = window.claude;
+if (!C || typeof C.use !== 'function') {
+  diag.db = 'нет: страница открыта не в Claude'; diag.voice = 'нет'; showDiag();
+  $('sub').textContent = ''; msg('Нет связи с базой: открой страницу в Claude.');
+} else {
+  C.use('db').then((db) => {
+    if (!db) { diag.db = 'нет доступа'; showDiag(); $('sub').textContent = ''; msg('Нет доступа к базе: войди в Claude и открой страницу снова.'); return; }
+    S.db = db; diag.db = 'подключаемся'; showDiag(); start();
+  }, (e) => { diag.db = 'ошибка: ' + ((e && e.code) || e); showDiag(); });
+  const voiceReady = (t) => {
+    S.tts = t || null;
+    diag.voice = S.tts ? 'есть: нажми «Голос сейчас»' : synth ? 'голос браузера: нажми «Голос сейчас»' : 'нет в этом окне';
+    showDiag(); $('tVoice').hidden = !voiceOk();
+  };
+  C.use('tts').then(voiceReady, () => voiceReady(null));
+}
+}
+</script>
+</body>
+</html>
