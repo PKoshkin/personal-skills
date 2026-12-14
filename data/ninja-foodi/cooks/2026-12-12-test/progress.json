@@ -1,0 +1,44 @@
+{
+ "steps": {
+  "t-action": {
+   "at": 1797099958802,
+   "done": true,
+   "timer": {
+    "add": 0,
+    "sec": 30,
+    "start": 1797099954486,
+    "stop": 1797099958802
+   }
+  },
+  "t-change": {
+   "at": null,
+   "done": false,
+   "timer": {
+    "add": 0,
+    "sec": 30,
+    "start": 1797100093651,
+    "stop": 1797100096334
+   }
+  },
+  "t-program": {
+   "at": 1797099868987,
+   "done": true,
+   "timer": {
+    "add": 0,
+    "sec": 60,
+    "start": 1797099868987,
+    "stop": 1797099933569
+   }
+  },
+  "t-range": {
+   "at": 1797100025234,
+   "done": true,
+   "timer": {
+    "add": 0,
+    "sec": 120,
+    "start": 1797100025234,
+    "stop": 1797100027418
+   }
+  }
+ }
+}

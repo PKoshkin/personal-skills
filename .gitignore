@@ -1,0 +1,5 @@
+__pycache__/
+.DS_Store
+# built by skills/ninja-foodi/dev/build.py
+skills/ninja-foodi/dev/page.dev.html
+skills/ninja-foodi/dev/seed.json

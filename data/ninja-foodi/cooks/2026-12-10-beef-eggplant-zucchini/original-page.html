@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Говядина с целыми баклажанами, кабачками и шампиньонами · Ninja Foodi MAX OL750</title>
+<style>
+  :root{
+    --bg:#faf8f5;--fg:#1f1c19;--muted:#6f6861;--card:#fff;--line:#e7e1d9;
+    --accent:#c2410c;--accent-soft:#fff3ea;--on-accent:#fff;
+    --ok:#15803d;--warn:#a16207;--warn-soft:#fff8e6;
+    --scr-bg:#0e151d;--scr-fg:#dbeafe;
+  }
+  @media (prefers-color-scheme:dark){
+    :root{
+      --bg:#131110;--fg:#ece7e1;--muted:#a59e96;--card:#1c1916;--line:#34302b;
+      --accent:#fb923c;--accent-soft:#2b1e15;--on-accent:#1b1008;
+      --ok:#4ade80;--warn:#fbbf24;--warn-soft:#2a2313;
+      --scr-bg:#05090d;--scr-fg:#cfe3ff;
+    }
+  }
+  *{box-sizing:border-box}
+  [hidden]{display:none!important}
+  body{margin:0;background:var(--bg);color:var(--fg);
+    font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+  main{max-width:760px;margin:0 auto;padding:20px 16px 64px}
+  h1{font-size:1.4rem;line-height:1.25;margin:0 0 4px}
+  .sub{color:var(--muted);margin:0 0 14px;font-size:.95rem}
+  h2{font-size:1.1rem;margin:28px 0 10px;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+  h2 .t{font:600 .82rem/1 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--accent);background:var(--accent-soft);padding:4px 8px;border-radius:6px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:10px 0}
+  .now{border-color:var(--accent);background:var(--accent-soft)}
+  .now b{color:var(--accent)}
+  table{width:100%;border-collapse:collapse;font-size:.92rem}
+  td,th{padding:7px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+  th{color:var(--muted);font-weight:600;font-size:.8rem}
+  td:first-child{white-space:nowrap;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.84rem}
+  ul.plain{margin:4px 0;padding-left:20px}
+  ul.plain li{margin:4px 0}
+  .key{display:inline-block;font:600 .78rem/1.25 ui-monospace,SFMono-Regular,Menlo,monospace;padding:1px 6px;border:1px solid var(--line);border-bottom-width:2px;border-radius:6px;background:var(--card);white-space:nowrap}
+  .scr{display:inline-block;font:600 .8rem/1.25 ui-monospace,SFMono-Regular,Menlo,monospace;padding:1px 6px;border-radius:4px;background:var(--scr-bg);color:var(--scr-fg);letter-spacing:.04em;white-space:nowrap}
+  ol.steps{list-style:none;margin:0;padding:0}
+  .step{display:flex;gap:10px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:8px 0}
+  .step input{width:22px;height:22px;margin:2px 0 0;flex:none;accent-color:var(--ok);cursor:pointer}
+  .step .n{flex:none;min-width:22px;font-weight:700;color:var(--muted)}
+  .step .b{flex:1;min-width:0}
+  .step .b p{margin:0 0 6px}
+  .step .b > :last-child{margin-bottom:0}
+  .step .b ul{margin:4px 0 6px;padding-left:18px}
+  .step .b ol{margin:4px 0 6px;padding-left:20px}
+  .step .b li{margin:3px 0}
+  .step.done{opacity:.5}
+  .step.current{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent-soft)}
+  .tag{display:inline-block;font-size:.7rem;font-weight:700;color:var(--accent);border:1px solid var(--accent);border-radius:99px;padding:0 7px;margin-left:6px;vertical-align:middle}
+  .see{font-size:.92rem;color:var(--muted)}
+  .warn{background:var(--warn-soft);border:1px solid var(--line);border-left:4px solid var(--warn);border-radius:8px;padding:8px 10px;margin:8px 0 2px;font-size:.92rem}
+  .warn b{color:var(--warn)}
+  .warn ul{margin:4px 0 0;padding-left:18px}
+  .sw{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:8px 0}
+  .sw .time{font:700 1.35rem/1 ui-monospace,SFMono-Regular,Menlo,monospace;min-width:80px}
+  .sw button{font:inherit;font-size:.9rem;padding:6px 12px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--fg);cursor:pointer}
+  .sw button.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+  .sw button:disabled{opacity:.5;cursor:default}
+  .sw .see{flex-basis:100%}
+  footer{color:var(--muted);font-size:.82rem;margin-top:28px}
+</style>
+</head>
+<body>
+<main>
+
+<h1>Говядина с целыми баклажанами, кабачками и шампиньонами</h1>
+<p class="sub">Ninja Foodi MAX OL750 · ~2 ч 10 мин от старта давления, руками ~25 мин</p>
+
+<div class="card now"><b>Сейчас:</b> давление запущено (HI, 20 мин, NATURAL RELEASE). Шаги 1–5 сделаны, пока ждёшь — шаг 6.</div>
+
+<table>
+  <tr><th>От START давления</th><th>Этап</th><th>Режим</th></tr>
+  <tr><td>0:00–0:50</td><td>Говядина</td><td>PRESSURE HI 20 мин + NATURAL RELEASE</td></tr>
+  <tr><td>0:50–1:40</td><td>Баклажаны</td><td>STEAM AIR FRY 200 °C, щуп до 90 °C</td></tr>
+  <tr><td>1:40–2:00</td><td>Кабачки и грибы</td><td>STEAM AIR FRY 200 °C, 20 мин</td></tr>
+  <tr><td>2:00–2:10</td><td>Соус и подача</td><td>SEAR/SAUTÉ 4, 5 мин</td></tr>
+</table>
+
+<h2>Пульт</h2>
+<div class="card">
+  <ul class="plain">
+    <li><b>Слайдер</b> на крышке: <span class="key">PRESSURE</span> · <span class="key">COMBI-STEAM</span> · <span class="key">AIR FRY / COOKER</span>. Сначала слайдер, потом функция, иначе на экране <span class="scr">SLIDE</span>.</li>
+    <li><b>Крутилка</b> выбирает функцию из списка слева от неё, полоска показывает выбранную.</li>
+    <li><b>▲▼ слева</b> — температура или давление (HI/LO); в режиме щупа — его цель (<i>TARGET TEMP</i>). <b>▲▼ справа</b> — время.</li>
+    <li><span class="key">START/STOP</span> — старт и стоп, <span class="key">⏻</span> — питание, <span class="key">KEEP WARM</span> — подогрев.</li>
+    <li><span class="key">PRESET</span> <span class="key">MANUAL</span> — кнопки щупа, загораются, когда он вставлен.</li>
+    <li>Давление мультиварка сбрасывает сама — так, как выбрано: NATURAL / QUICK / DELAYED RELEASE.</li>
+  </ul>
+  <p class="see">Экран: <span class="scr">PrE</span> набирает давление или пар · <span class="scr">End</span> программа закончилась · время идёт вверх — включился подогрев · <span class="scr">OPN Lid</span> можно открывать · <span class="scr">ADD WATER</span> мало воды · <span class="scr">SHUT LID</span> закрой крышку.</p>
+  <p class="see">Кнопки и надписи — по инструкциям к той же платформе SmartLid (OL650, OL701). Если на экране что-то иначе — напиши.</p>
+</div>
+
+<h2>Что нужно</h2>
+<div class="card">
+  <ul class="plain">
+    <li>говядина Gulasch — 500 г</li>
+    <li>баклажаны — 2, кабачки — 2, шампиньоны — 250 г (целиком)</li>
+    <li>луковица — 1, чеснок — 4 зубчика</li>
+    <li>соль, чёрный перец, паприка молотая (Paprikapulver) — 1 ч. л.</li>
+    <li>вода — 250 мл</li>
+    <li>заправка: оливковое масло 2 ст. л., ½ ч. л. лимонного сока, петрушка — небольшая горсть</li>
+    <li>фольга, прихватка, миска и тарелка-крышка, силиконовая или деревянная шумовка (металлом по чаше не скреби)</li>
+  </ul>
+</div>
+
+<h2><span class="t">до старта</span> Мясо в чашу</h2>
+<ol class="steps">
+  <li class="step"><input type="checkbox" id="s1" checked><span class="n">1</span><div class="b">
+    <p>Включить в розетку, нажать <span class="key">⏻</span>.</p>
+  </div></li>
+  <li class="step"><input type="checkbox" id="s2" checked><span class="n">2</span><div class="b">
+    <p>Разъём щупа внутри крышки (снизу справа) закрыт колпачком — без него мультиварка не работает.</p>
+  </div></li>
+  <li class="step"><input type="checkbox" id="s3" checked><span class="n">3</span><div class="b">
+    <p>В чашу без решётки: говядина, луковица четвертинками, 2 зубчика чеснока целиком, 1 ч. л. соли без горки, ½ ч. л. перца, 1 ч. л. паприки, 250 мл воды. Перемешать.</p>
+  </div></li>
+</ol>
+
+<h2><span class="t">0:00–0:50</span> Говядина под давлением</h2>
+<ol class="steps">
+  <li class="step"><input type="checkbox" id="s4" checked><span class="n">4</span><div class="b">
+    <p>Закрыть крышку, слайдер → <span class="key">PRESSURE</span>. Слева <span class="scr">HI</span>, справа <span class="scr">20</span>.</p>
+  </div></li>
+  <li class="step"><input type="checkbox" id="s5" checked><span class="n">5</span><div class="b">
+    <p>Крутилкой — <span class="key">NATURAL RELEASE</span> → <span class="key">START/STOP</span>.</p>
+    <p class="see">Экран: <span class="scr">PrE</span> с полосками 8–12 мин (немного шипит — нормально), потом отсчёт с 20:00.</p>
+  </div></li>
+  <li class="step"><input type="checkbox" id="s6"><span class="n">6</span><div class="b">
+    <p><b>Пока ждёшь:</b></p>
+    <ul>
+      <li>баклажаны и кабачки вымыть, не чистить и не резать. Проколоть вилкой по кругу: баклажаны 8–10 раз, кабачки 5–6 — пар зайдёт внутрь, а шкурку не разорвёт;</li>
+      <li>грибы протереть влажной салфеткой (не мочить), посолить щепоткой;</li>
+      <li><b>заправка</b> — сделать сейчас, пусть настоится:
+        <ol>
+          <li>2 зубчика чеснока очистить. Положить на доску, прижать плоской стороной широкого ножа (лезвие от себя) и надавить ладонью — зубчик треснет. Мелко порубить.</li>
+          <li>Посыпать щепотью соли и растирать: прижимать плоскую сторону ножа к чесноку и вести по доске, собрать в кучку, повторить. Через 1–2 мин получится паста — соль работает как тёрка. Больше соли в заправку не нужно.</li>
+          <li>В чашке смешать пасту, 2 ст. л. оливкового масла (нет — подсолнечное, кокосовое не подходит) и ½ ч. л. лимонного сока. Перемешать ложкой, взбивать не нужно. Оставить до подачи.</li>
+        </ol>
+      </li>
+      <li><b>петрушка</b> — нарезать сейчас, в заправку только перед подачей:
+        <ol>
+          <li>Вымыть и хорошо просушить бумажным полотенцем — мокрая мажется по доске и делает заправку водянистой.</li>
+          <li>Взять листья и тонкие веточки, толстые стебли выбросить.</li>
+          <li>Собрать в плотный пучок и нарезать поперёк тонко-тонко.</li>
+          <li>Пройтись ножом по кучке туда-сюда ещё несколько раз, пока не станет мелкой. В пасту не растирать — потемнеет и станет горчить. Не солить.</li>
+          <li>Нужно ~2 ст. л. — небольшая горсть. Отложить на блюдце: если залить заранее, за полтора часа в масле с лимоном потемнеет и потеряет свежий вкус.</li>
+        </ol>
+      </li>
+    </ul>
+  </div></li>
+  <li class="step"><input type="checkbox" id="s7"><span class="n">7</span><div class="b">
+    <p><b>~0:30</b> отсчёт дойдёт до нуля: писк, время пойдёт <b>вверх</b> — это подогрев, давление сходит само. Ничего не трогать, ждать <span class="scr">OPN Lid</span> — обычно 15–20 мин.</p>
+    <div class="warn"><b>Нет OPN Lid через 25 мин после конца отсчёта</b> — напиши мне.</div>
+  </div></li>
+  <li class="step"><input type="checkbox" id="s8"><span class="n">8</span><div class="b">
+    <p><span class="scr">OPN Lid</span> → слайдер вправо на <span class="key">COMBI-STEAM</span>, открыть крышку от себя, <span class="key">START/STOP</span> — выключить подогрев. Без этого крутилка не переключит функцию.</p>
+  </div></li>
+  <li class="step"><input type="checkbox" id="s9"><span class="n">9</span><div class="b">
+    <p>Попробовать кубик: должен легко жеваться.</p>
+    <div class="warn"><b>Жёсткий</b> → закрыть, <span class="key">PRESSURE</span>, HI, <b>5 мин</b>, крутилкой <span class="key">QUICK RELEASE</span> → <span class="key">START/STOP</span>, ждать <span class="scr">OPN Lid</span>.</div>
+  </div></li>
+</ol>
+
+<h2><span class="t">0:50–1:40</span> Баклажаны со щупом</h2>
+<ol class="steps">
+  <li class="step"><input type="checkbox" id="s10"><span class="n">10</span><div class="b">
+    <p>Говядину вместе с луком и чесноком шумовкой — в миску, накрыть тарелкой. <b>Бульон оставить в чаше</b> — из него будет пар. Нужен слой ~1 см (≈400 мл): мало — долить воды, много — излишек вылить к мясу.</p>
+  </div></li>
+  <li class="step"><input type="checkbox" id="s11"><span class="n">11</span><div class="b">
+    <p>Большая решётка <b>ручками вверх</b> — сетка низко над бульоном. На неё оба баклажана, между ручками.</p>
+  </div></li>
+  <li class="step"><input type="checkbox" id="s12"><span class="n">12</span><div class="b">
+    <p>Снять колпачок с разъёма щупа (не потерять). Щуп — в более толстый баклажан сбоку, горизонтально, кончиком в центр самой толстой части (~4 см). Штекер — в разъём до щелчка. Закрыть крышку, шнур не пережимать.</p>
+  </div></li>
+  <li class="step"><input type="checkbox" id="s13"><span class="n">13</span><div class="b">
+    <p>Слайдер — <span class="key">COMBI-STEAM</span>, крутилкой <span class="key">STEAM AIR FRY</span>, левыми ▲▼ — <span class="scr">200</span>.</p>
+  </div></li>
+  <li class="step"><input type="checkbox" id="s14"><span class="n">14</span><div class="b">
+    <p>Должны загореться <span class="key">PRESET</span> и <span class="key">MANUAL</span>. Нажать <span class="key">MANUAL</span>, стрелками выставить <span class="scr">90</span> — цель для центра баклажана (подпись <i>TARGET TEMP</i>). Время в режиме MANUAL не выставляется: программа идёт, пока щуп не дойдёт до цели. <span class="key">START/STOP</span> — и сразу «Старт» на секундомере ниже.</p>
+    <p class="see">Экран: <span class="scr">PrE</span> пару минут, потом готовка; на экране видна текущая температура щупа. Когда центр дойдёт до 90 °C, нагрев выключится сам и будет сигнал. Середина греется медленно (через 12 мин было 22 °C) — ожидаю 45–60 мин.</p>
+    <div class="sw" id="sw" hidden></div>
+    <div class="warn"><b>Если что-то не так</b>
+      <ul>
+        <li>После START сразу <span class="scr">End</span> → без щупа: штекер выдернуть, щуп вынуть, колпачок на место, <span class="key">⏻</span> выключить и включить, STEAM AIR FRY 200, правыми <span class="scr">30:00</span> → START. По End — проверка, если надо, ещё 10 мин.</li>
+        <li><span class="scr">End</span> появился, а щуп показывает намного меньше 90 → выдернуть штекер (в бульон не ронять), колпачок на место, правыми ▲▼ <span class="scr">30:00</span> → START, потом проверка.</li>
+        <li><span class="key">PRESET</span>/<span class="key">MANUAL</span> не загорелись → правыми ▲▼ <span class="scr">40:00</span> → START, по <span class="scr">End</span> проверить.</li>
+        <li>90 не выставляется → поставить максимум, по сигналу проверить ножом.</li>
+        <li><span class="scr">ADD WATER</span> → долить 100 мл горячей воды, закрыть, START.</li>
+      </ul>
+    </div>
+  </div></li>
+  <li class="step"><input type="checkbox" id="s15"><span class="n">15</span><div class="b">
+    <p>Проверка: щуп показывает 90, баклажан осел и сморщился, кожура потускнела, мякоть внутри серая, полупрозрачная и кремовая. Нож сам по себе не показатель: в сырой губчатый баклажан он тоже входит легко.</p>
+    <div class="warn"><b>Пружинит</b> → STEAM AIR FRY 200 °C ещё на <b>10 мин</b>, потом снова нож. Если со щупом программа сразу заканчивается — выдернуть штекер, щуп вынуть прихваткой (штекер в бульон не ронять), колпачок на место.</div>
+  </div></li>
+  <li class="step"><input type="checkbox" id="s16"><span class="n">16</span><div class="b">
+    <p>Щуп вынуть прихваткой — он горячий. Баклажаны — на тарелку, <b>плотно укутать фольгой</b>: пока готовятся кабачки, они дойдут и станут ещё мягче.</p>
+  </div></li>
+</ol>
+
+<h2><span class="t">1:40–2:00</span> Кабачки и грибы</h2>
+<ol class="steps">
+  <li class="step"><input type="checkbox" id="s17"><span class="n">17</span><div class="b">
+    <p>Бульона меньше 0,5 см — долить 150 мл воды. На ту же решётку — кабачки целиком, грибы вокруг.</p>
+  </div></li>
+  <li class="step"><input type="checkbox" id="s18"><span class="n">18</span><div class="b">
+    <p>Закрыть крышку. <span class="key">COMBI-STEAM</span> → <span class="key">STEAM AIR FRY</span>, левыми <span class="scr">200</span>, правыми <span class="scr">20:00</span> → <span class="key">START/STOP</span>.</p>
+    <p class="see">Экран: короткий <span class="scr">PrE</span>, потом отсчёт с 20:00.</p>
+  </div></li>
+  <li class="step"><input type="checkbox" id="s19"><span class="n">19</span><div class="b">
+    <p>На экране <span class="scr">5:00</span> (15-я минута) — открыть, ткнуть кабачок ножом. Входит легко, а форма держится — готово, <span class="key">START/STOP</span>. Твёрдый в центре — закрыть и дать дойти до <span class="scr">End</span> (если снова мелькнёт PrE — нормально).</p>
+  </div></li>
+</ol>
+
+<h2><span class="t">2:00–2:10</span> Соус и подача</h2>
+<ol class="steps">
+  <li class="step"><input type="checkbox" id="s20"><span class="n">20</span><div class="b">
+    <p>Достать кабачки и грибы, потом решётку — за ручки, прихваткой.</p>
+  </div></li>
+  <li class="step"><input type="checkbox" id="s21"><span class="n">21</span><div class="b">
+    <p>Говядину с луком и чесноком — обратно в бульон. Слайдер → <span class="key">AIR FRY / COOKER</span>, крутилкой <span class="key">SEAR/SAUTÉ</span>, левыми <span class="scr">4</span> → <span class="key">START/STOP</span>. Крышка открыта, <b>5 мин</b>, помешивая: мясо прогреется, соус чуть уварится. Мягкий чеснок можно размять ложкой прямо в соусе. Потом <span class="key">START/STOP</span>.</p>
+  </div></li>
+  <li class="step"><input type="checkbox" id="s22"><span class="n">22</span><div class="b">
+    <p>Развернуть баклажаны. Петрушку подмешать в заправку (или потом посыпать сверху на тарелку). Баклажаны и кабачки нарезать вдоль пополам или кольцами 2–3 см, подсолить по вкусу, полить заправкой. Рядом или сверху — говядина с грибами и соус из чаши.</p>
+  </div></li>
+  <li class="step"><input type="checkbox" id="s23"><span class="n">23</span><div class="b">
+    <p>Колпачок — обратно на разъём щупа.</p>
+  </div></li>
+</ol>
+
+<h2>Что написать после</h2>
+<div class="card">
+  <ul class="plain">
+    <li>через сколько сработал щуп (секундомер в шаге 14);</li>
+    <li>баклажаны внутри: кремовые или ещё плотные;</li>
+    <li>кабачки: в самый раз, твёрдые или разварились;</li>
+    <li>говядина: мягкая или жестковата;</li>
+    <li>соль и вкус, что бы поменял.</li>
+  </ul>
+</div>
+
+<footer>Первое блюдо для будущего скила · 10.12.2026</footer>
+</main>
+
+<script>
+(function () {
+  var KEY = 'ninja-recipe-01';
+  function load() { try { return JSON.parse(localStorage.getItem(KEY) || 'null') || {}; } catch (e) { return {}; } }
+  function store(v) { try { localStorage.setItem(KEY, JSON.stringify(v)); } catch (e) {} }
+  var state = load();
+
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('.step input[type=checkbox]'));
+  if (state.checks) boxes.forEach(function (b) { if (b.id in state.checks) b.checked = state.checks[b.id]; });
+
+  function refresh() {
+    var current = null;
+    boxes.forEach(function (b) {
+      var li = b.closest('.step');
+      li.classList.toggle('done', b.checked);
+      li.classList.remove('current');
+      var old = li.querySelector('.tag');
+      if (old) old.remove();
+      if (!b.checked && !current) current = li;
+    });
+    if (current) {
+      current.classList.add('current');
+      var tag = document.createElement('span');
+      tag.className = 'tag';
+      tag.textContent = 'сейчас';
+      current.querySelector('.b p').appendChild(tag);
+    }
+  }
+  boxes.forEach(function (b) {
+    b.addEventListener('change', function () {
+      var c = {};
+      boxes.forEach(function (x) { c[x.id] = x.checked; });
+      state.checks = c;
+      store(state);
+      refresh();
+    });
+  });
+  refresh();
+
+  var sw = document.getElementById('sw');
+  if (!sw) return;
+  sw.hidden = false;
+  sw.innerHTML =
+    '<span class="time" id="swt">00:00</span>' +
+    '<button class="primary" id="sws">Старт</button>' +
+    '<button id="swx">Сброс</button>' +
+    '<span class="see" id="swn"></span>';
+  var tEl = document.getElementById('swt'), sBtn = document.getElementById('sws'),
+      xBtn = document.getElementById('swx'), nEl = document.getElementById('swn');
+  var timer = null;
+  var HINT = 'Секундомер: «Старт» вместе с START на мультиварке, «Стоп» — по сигналу щупа.';
+
+  function fmt(ms) {
+    var s = Math.max(0, Math.floor(ms / 1000)), m = Math.floor(s / 60), r = s % 60;
+    return (m < 10 ? '0' : '') + m + ':' + (r < 10 ? '0' : '') + r;
+  }
+  function tick() {
+    var w = state.sw || {};
+    tEl.textContent = fmt(w.start ? (w.stop || Date.now()) - w.start : 0);
+  }
+  function render() {
+    var w = state.sw || {};
+    var running = w.start && !w.stop, stopped = w.start && w.stop;
+    sBtn.textContent = running ? 'Стоп' : stopped ? 'Остановлен' : 'Старт';
+    sBtn.disabled = !!stopped;
+    nEl.textContent = stopped ? 'Щуп сработал через ' + fmt(w.stop - w.start) + ' — напиши это мне.' : HINT;
+    if (running && !timer) timer = setInterval(tick, 1000);
+    if (!running && timer) { clearInterval(timer); timer = null; }
+    tick();
+  }
+  sBtn.addEventListener('click', function () {
+    var w = state.sw || {};
+    if (!w.start) w = { start: Date.now() };
+    else if (!w.stop) w.stop = Date.now();
+    state.sw = w;
+    store(state);
+    render();
+  });
+  xBtn.addEventListener('click', function () { state.sw = {}; store(state); render(); });
+  render();
+})();
+</script>
+</body>
+</html>

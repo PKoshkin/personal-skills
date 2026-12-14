@@ -1,0 +1,140 @@
+{
+ "claude-1": {
+  "entries": {
+   "mxkqzc3x-01": {
+    "at": 1797100069389,
+    "kind": "user",
+    "text": "поменяй шаг"
+   },
+   "mxkqzdnh-02": {
+    "at": 1797100071389,
+    "kind": "change",
+    "step": "t-change",
+    "text": "Шаг 4: новый текст и таймер на 30 секунд. Проверка, что правка рецепта во время готовки не сбрасывает отметки и таймеры."
+   }
+  }
+ },
+ "page-1": {
+  "entries": {
+   "mxkqv1ha9384": {
+    "at": 1797099868990,
+    "kind": "check",
+    "step": "t-program",
+    "text": "шаг 1 — Таймер от галочки; таймер 1 мин"
+   },
+   "mxkqwfb6mjjk": {
+    "at": 1797099933570,
+    "kind": "check",
+    "step": "t-action",
+    "text": "шаг 2 — Таймер во время действия; таймер шага 1 остановлен"
+   },
+   "mxkqwpk4f5p5": {
+    "at": 1797099946852,
+    "kind": "uncheck",
+    "step": "t-action",
+    "text": "шаг 2 — Таймер во время действия"
+   },
+   "mxkqwvg7zfau": {
+    "at": 1797099954487,
+    "kind": "timer",
+    "step": "t-action",
+    "text": "шаг 2: старт, 30 с"
+   },
+   "mxkqwys2gddy": {
+    "at": 1797099958802,
+    "kind": "check",
+    "step": "t-action",
+    "text": "шаг 2 — Таймер во время действия; таймер остановлен"
+   },
+   "mxkqx76vf3ue": {
+    "at": 1797099969703,
+    "kind": "check",
+    "step": "t-range",
+    "text": "шаг 3 — Время с разбросом; таймер 2–3 мин"
+   },
+   "mxkqxef2b02f": {
+    "at": 1797099979070,
+    "kind": "timer",
+    "step": "t-range",
+    "text": "шаг 3: −1 мин"
+   },
+   "mxkqxh2vv50d": {
+    "at": 1797099982519,
+    "kind": "timer",
+    "step": "t-range",
+    "text": "шаг 3: +1 мин"
+   },
+   "mxkqxhxwbe0b": {
+    "at": 1797099983636,
+    "kind": "timer",
+    "step": "t-range",
+    "text": "шаг 3: +1 мин"
+   },
+   "mxkqxie2bo2j": {
+    "at": 1797099984218,
+    "kind": "timer",
+    "step": "t-range",
+    "text": "шаг 3: −1 мин"
+   },
+   "mxkqxisxja64": {
+    "at": 1797099984753,
+    "kind": "timer",
+    "step": "t-range",
+    "text": "шаг 3: −1 мин"
+   },
+   "mxkqxsx8yfhp": {
+    "at": 1797099997868,
+    "kind": "timer",
+    "step": "t-range",
+    "text": "шаг 3: остановлен"
+   },
+   "mxkqxuk2aled": {
+    "at": 1797099999986,
+    "kind": "uncheck",
+    "step": "t-range",
+    "text": "шаг 3 — Время с разбросом"
+   },
+   "mxkqye1fpk6l": {
+    "at": 1797100025235,
+    "kind": "check",
+    "step": "t-range",
+    "text": "шаг 3 — Время с разбросом; таймер 2–3 мин"
+   },
+   "mxkqyfq2wwix": {
+    "at": 1797100027418,
+    "kind": "timer",
+    "step": "t-range",
+    "text": "шаг 3: остановлен"
+   },
+   "mxkqzutwjfj2": {
+    "at": 1797100093652,
+    "kind": "timer",
+    "step": "t-change",
+    "text": "шаг 4: старт, 30 с"
+   },
+   "mxkqzwwfgirh": {
+    "at": 1797100096335,
+    "kind": "timer",
+    "step": "t-change",
+    "text": "шаг 4: остановлен"
+   },
+   "mxkqzxsdbo5d": {
+    "at": 1797100097485,
+    "kind": "check",
+    "step": "t-change",
+    "text": "шаг 4 — Шаг, который я поменял"
+   },
+   "mxkqzyr38ces": {
+    "at": 1797100098735,
+    "kind": "uncheck",
+    "step": "t-change",
+    "text": "шаг 4 — Шаг, который я поменял"
+   },
+   "mxkr0rw329ik": {
+    "at": 1797100136499,
+    "kind": "note",
+    "text": "все хорошо"
+   }
+  }
+ }
+}
