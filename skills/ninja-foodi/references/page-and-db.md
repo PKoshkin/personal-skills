@@ -18,6 +18,9 @@
   - Send one `db_write` at a time. Every op on a document that exists needs `ifVersion`, taken from your last write
     result or a read. A refused call writes nothing: read again and resend.
   - After a call with many ops, wait 2 s before the next one.
+  - **A long recipe or meta already in a file** goes with `db_write_files`: the same ops, with `file_path` instead of
+    `data`, sent byte for byte, so nothing is retyped. The files must lie inside the working directory. `cook.py state`
+    then marks those documents as partly unknown until you read them again.
   - Values are plain text: the page never renders HTML from the database.
 
 ## Database layout
@@ -95,7 +98,9 @@ An entry is `{"at": ms, "kind": "user" | "feedback" | "claude" | "change", "text
 The last two fields are optional.
 
 - **user**: a message from the user, **word for word**: typos, line breaks, everything. `cook.py said` prints it
-  exactly as stored, with the message's real time and its photo count. Copy its entries unchanged.
+  exactly as stored, with the message's real time and its photo count. Copy its entries unchanged. A slash command
+  comes out as the user typed it, `/ninja-foodi <their words>`, not as the transcript's tags. The photos sent with it
+  count as its own. A message sent while you were working is printed like any other: take it with `--last N`.
 - **feedback**: the user's verdict after the cook, word for word (`said --kind feedback`).
 - **claude**: a one-to-three-sentence note of what you told the user or decided, or a fact that happened, e.g.
   "{{OPN Lid}} через 51 мин после старта".
@@ -186,7 +191,8 @@ written straight from what the tools returned, so nothing is retyped.
    - `data/ninja-foodi/history.md`, the table of all cooks.
 4. The archive also compares every message the user sent in the cook's time span with the log:
    - **DIFFERS**: the log has their words wrong;
-   - **MISSING**: a message is not in the log.
+   - **MISSING**: a message is not in the log. One that another archived cook's log holds is only counted: feedback
+     given days later stretches the time span over the dishes in between. So archive those dishes first.
    - It prints ready ops to fix both. Drop any MISSING message that was not about the dish, send the rest, read the
      log again (`db_list cooks/<id>/log`) and rerun archive until it is clean.
 5. Optional whole-database check, once every cook is archived: `db_usage` bytes must equal

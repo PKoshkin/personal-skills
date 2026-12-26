@@ -7,12 +7,16 @@ general knowledge. A lesson that a later cook disproved is struck through, not d
 ## The user
 
 - They want food as simple, healthy and tasty as possible. They bake or steam and **never fry**.
+- **Stewed beef should fall apart into fibres**, as soft as it can get: «чтобы оно прямо разошлось на волокна»
+  (2026-12-16). After HI 60 min they still wanted it softer, so give it the longest time the evening allows.
 - **Eggplants and zucchini go in whole** and are cut only after cooking, so they stay juicy and soft. Cutting
   mushrooms is optional.
 - **The result matters more than convenience.** "Резулоьтат важнее", 2026-12-12 (a typo for «Результат важнее»). A
   simpler method is welcome only if the dish comes out as good.
 - They write in Russian, casually, with typos. They want step-by-step instructions with time intervals and with exact
   buttons.
+- **Every step says how much**: pieces and grams of each food in the step that uses it, not only in «Что нужно». They
+  asked for it on 2026-12-16, when the steps named the carrots, the onion and the mushrooms without amounts.
 - They live in Berlin and shop with German labels: Rindergulasch, Aubergine, Zucchini, Champignons, Paprikapulver.
   Labels that change the plan (general knowledge):
   - Hähnchenschenkel is usually the whole leg, thigh and drumstick; the thigh alone is Hähnchenoberschenkel, the
@@ -27,7 +31,11 @@ general knowledge. A lesson that a later cook disproved is struck through, not d
 
 | Food | Mode and setting | Time | Result | Cook |
 |---|---|---|---|---|
-| Beef, Rindergulasch cubes 500 g, onion, garlic, 250 ml water | PRESSURE HI 20 min + NATURAL RELEASE | ~51 min from START to `OPN Lid` | tender, tasty | 2026-12-10-beef-eggplant-zucchini |
+| Salmon 600 g, fresh, straight on 1 large broccoli (florets), on the big rack over the rice below | STEAM MEALS 175 °C | 12 min + 5 more; the lid was opened twice on the way | slightly raw inside at 12 min; liked after the extra 5 | 2026-12-23-salmon-broccoli-rice |
+| Long-grain white rice 250 g, 600 ml cold water, 15 g butter, in the pot under that rack | the same run | `PrE` ~11 min, then the countdown | very tasty, but the top layer dried out in the 5 extra minutes, with no water added | 2026-12-23-salmon-broccoli-rice |
+| Beef, Rindergulasch cubes 500 g, 2 large onions, 3 tbsp tomato paste, 300 ml water | PRESSURE HI 60 min + NATURAL RELEASE | 94 min from START to the lid open | liked, but not yet as fall-apart as they want. Next: HI 80–90 min, an estimate, not tried | 2026-12-16-beef-ragu |
+| Stew vegetables in that hot sauce: carrots 250–300 g in 1 cm rounds, 1 large onion in 8 wedges, 250 g champignons; on top, not stirred, 500–600 g peeled floury potatoes in 1–1.5 cm rounds | PRESSURE HI 3 min + QUICK RELEASE | `PrE` 14 min + 3 min, `OPN Lid` ~2 min later | liked, no remarks on the vegetables | 2026-12-16-beef-ragu |
+| Beef, Rindergulasch cubes 500 g, onion, garlic, 250 ml water | PRESSURE HI 20 min + NATURAL RELEASE | ~51 min from START to `OPN Lid` | tender, tasty; the user especially liked the onion (quarters) | 2026-12-10-beef-eggplant-zucchini |
 | 2 whole eggplants on the rack, low over the meat broth | STEAM AIR FRY 200 °C | 12 + 30 min, interrupted by the probe; at 42 min the flesh was still light; +10 suggested, not recorded whether done | done in the end, at 42 or ~52 min; the user liked the dish | 2026-12-10-beef-eggplant-zucchini |
 | 2 whole zucchini + 250 g whole champignons, same rack | STEAM AIR FRY 200 °C | 20 min planned, check at 15 | not reported | 2026-12-10-beef-eggplant-zucchini |
 | Sauce: the beef back into the broth | SEAR/SAUTÉ 4, lid open | 5 min | | 2026-12-10-beef-eggplant-zucchini |
@@ -35,8 +43,16 @@ general knowledge. A lesson that a later cook disproved is struck through, not d
 Fit: 2 whole eggplants and 2 whole zucchini fit on the big rack in the 7.5 L pot. The STEAM AIR FRY `PrE` lasted
 about a second because the broth underneath was already hot.
 
+Does not fit:
+- anything on the small rack when it rests on the tops of the big rack's handles: even salmon touched the heater with
+  the lid closed (2026-12-23-salmon-broccoli-rice);
+- a ready 1 kg lasagna in its own tray (ALDI Cucina). The user measured it and used the oven
+  (2026-12-14-lasagne-oven).
+
 ## Doneness signs
 
+- **Salmon**: a fork in the middle of the thickest piece. Still translucent there: 5 more minutes. Done: opaque and
+  flaking. The check at 12 min caught it raw. (2026-12-23)
 - **Eggplant**: it has collapsed and wrinkled, and the skin has gone dull. The flesh is grey, translucent and creamy.
   - Whole, it is checked without cutting: pressed with tongs at the thickest part, it gives all the way, with no firm
     core. To be sure, a small cut at the thick end shows the flesh.
@@ -52,17 +68,30 @@ Signs for foods not cooked here yet (general knowledge; confirm on a cook and mo
 - **Potato chunks**: a knife goes in with no resistance.
 - **Broccoli**: bright green; the stem gives to a knife with light pressure.
 - **Bell pepper**: soft, the skin wrinkled.
-- **Fish**: opaque all through, flakes at the thickest part.
+- **Other fish**: as salmon.
 
 ## Lessons
 
+- **Salmon over rice, next time**: the salmon straight on the broccoli, big rack only, and 15 min with the lid kept
+  closed before the fork check, so that no minutes need adding. (2026-12-23)
+- **Extra minutes dry out the rice.** When the fish needs more time: lift the rack out by its handles, stir the rice, pour
+  in ~100 ml of boiling water, put the rack back, then add the minutes. The recipe said this only for hard rice at the
+  very end, and the chat even promised that 5 more minutes would not hurt it. Stirring and a little water is the
+  user's own idea, the 100 ml is an estimate. (2026-12-23 feedback)
+- **Fish on the heater** smells strongly of burning on the next run, and the user has to stop and clean it. Prevent it:
+  see «Does not fit» above. How to clean it: "Cleaning" in device-ol750.md. (2026-12-23)
+- **Softer stew beef**: HI 80–90 min instead of 60, the same NATURAL RELEASE, about 2 h from START to the lid open. The
+  longer time is the user's own conclusion. A cut with more connective tissue (Rinderwade, Rinderschulter) helps too:
+  general knowledge, not tried. (2026-12-16, feedback 2026-12-25)
 - **Two tiers next time**, the user's wish:
   - eggplants on the lower rack from the start;
   - zucchini and mushrooms on the upper tier for the last ~20 min.
-  - The user's condition: only if the result does not suffer. Untested so far.
-  - What to watch: the upper tier sits closer to the heater, so whole zucchini may brown before they soften. Check
-    them at 15 min. The lower tier can be checked only by lifting the upper one out, so plan both to finish together,
-    or put on top what needs a check or comes out first. (2026-12-12 feedback)
+  - The user's condition: only if the result does not suffer. (2026-12-12 feedback)
+  - **On 2026-12-23 the upper tier was too high even for salmon**, so whole zucchini will not fit there either. Until a
+    dry run with the lid closed shows a lower position that holds, plan the big rack only: everything together, or
+    the short items added later.
+  - If it does fit lower: whole zucchini may still brown before they soften, so check them at 15 min. The lower tier
+    can be checked only by lifting the upper one out.
 - **No probe for vegetables.** On 2026-12-10 it ended the program early twice. Use time plus the visual signs, and
   test the probe separately on meat before a recipe relies on it. (2026-12-10)
 - **Whole eggplants are the longest item:**
@@ -86,12 +115,18 @@ Signs for foods not cooked here yet (general knowledge; confirm on a cook and mo
 
 ## Open questions (ask when relevant, then move the answer up)
 
+- Does HI 80–90 min make the stew beef as fall-apart as they want?
+- Is salmon done after 15 min with the lid kept closed, and does the top of the rice stay moist then?
+- Did steam cleaning take the black film off the heater (2026-12-25)? How many rounds?
 - How did the zucchini and mushrooms come out on 2026-12-10: right, firm or overcooked?
+- Was the centre of the 1 kg lasagna hot after 30 min in the oven on 2026-12-14, or did it need more?
 - Did the eggplants on 2026-12-10 get the extra 10 min? Was it 42 or 53 min in total? Ask at the next eggplant cook:
   it decides when to check.
 - Does ~250–400 ml of plain water (no broth) last a 45–55 min Combi-Steam run? Check the level at the check point.
-- How long is the Combi-Steam `PrE` over cold water, and over kettle-hot water?
-- How far apart are the two tiers, and how much fits on the upper one? Ask for a photo at the first two-tier cook.
+- How long is the Combi-Steam `PrE` over kettle-hot water? Over 600 ml of cold water with rice it was ~11 min
+  (2026-12-23).
+- Does the small rack hold lower, on the crossbars of the big rack's handles, and how much room is left under the closed
+  lid? Ask for a dry run with empty racks before the next two-tier idea.
 - After a Combi-Steam `End`, does the right ▲ restart the countdown by itself, or does it need START/STOP?
 - Does Combi-Steam end in keep-warm on this unit, or only with `End`?
 - Which probe button sequence works on meat, and where does MANUAL's target range end? Does the probe show a

@@ -48,6 +48,7 @@ BERLIN = ZoneInfo("Europe/Berlin")
 DOC_OVERHEAD = 205  # db_usage counts this many bytes per document on top of its compact JSON
 MAX_DOC = 256 * 1024
 TOOL = "mcp__claude-artifacts__"
+WATCHED = ("db_get", "db_list", "db_query", "db_write", "db_write_files")
 
 MONTHS = ["января", "февраля", "марта", "апреля", "мая", "июня", "июля", "августа", "сентября", "октября",
           "ноября", "декабря"]
@@ -430,12 +431,12 @@ def to_events(name, inp, text, ts, order, cid):
         return p == "app/state" or p == f"cooks/{cid}" or p.startswith(f"cooks/{cid}/")
 
     evs = []
-    if name == "db_write":
+    if name in ("db_write", "db_write_files"):
         try:
             res = json.loads(text)
         except ValueError:
             return evs  # refused: nothing was written
-        ops = inp.get("ops") or []
+        ops = inp.get("ops" if name == "db_write" else "files") or []
         if isinstance(ops, str):
             ops = json.loads(ops)
         results = res.get("results") if isinstance(res, dict) else None
@@ -444,7 +445,9 @@ def to_events(name, inp, text, ts, order, cid):
         for i, op in enumerate(ops):
             p = str(op.get("path", "")).strip("/")
             if mine(p):
-                evs.append(Ev(ts, order + (i,), p, op.get("op"), op.get("data"), (results[i] or {}).get("version")))
+                # db_write_files sends local files: the transcript has their paths and versions, not their content.
+                kind = op.get("op") if name == "db_write" else "file"
+                evs.append(Ev(ts, order + (i,), p, kind, op.get("data"), (results[i] or {}).get("version")))
     elif name == "db_get":
         p = str(inp.get("path", "")).strip("/")
         if not mine(p):
@@ -500,9 +503,30 @@ def human(o, ts):
     t = "\n".join(texts)
     t = re.sub(r"<system-reminder>.*?</system-reminder>", "", t, flags=re.S)
     t = re.sub(r"</?pasted_content[^>]*>", "", t).strip()
+    t = command_text(t)
     if not t and not imgs:
         return None
     return {"at": ts, "text": t, "imgs": imgs}
+
+
+CMD_TAG = re.compile(r"<command-(message|name|args)>(.*?)</command-\1>", re.S)
+
+
+def command_text(t):
+    """A slash command as the user typed it, '/name args', in place of the tags the transcript stores it in."""
+    tags = dict(CMD_TAG.findall(t))
+    if "name" not in tags:
+        return t
+    s = tags["name"].strip()
+    if tags.get("args", "").strip():
+        s += " " + tags["args"].strip()
+    rest = CMD_TAG.sub("", t).strip()
+    return s + ("\n" + rest if rest else "")
+
+
+def image_sources(content):
+    return [b["source"] for b in content or [] if isinstance(b, dict) and b.get("type") == "image"
+            and (b.get("source") or {}).get("type") == "base64"]
 
 
 def is_human(o):
@@ -551,6 +575,7 @@ def parse_since(v):
 def scan(cid, files):
     """Database events for the cook (oldest first) and the user's own messages, from the transcripts."""
     events, humans, done = [], {}, set()
+    cmds, metas = {}, set()  # slash-command messages by uuid; meta messages already read
     for fi, f in enumerate(files):
         uses = {}
         with f.open(encoding="utf-8", errors="replace") as fh:
@@ -568,7 +593,7 @@ def scan(cid, files):
                     for b in content:
                         if isinstance(b, dict) and b.get("type") == "tool_use" and str(b.get("name", "")).startswith(TOOL):
                             name, inp = b["name"][len(TOOL):], b.get("input") or {}
-                            if name in ("db_get", "db_list", "db_query", "db_write") and slug_ok(inp.get("slug")):
+                            if name in WATCHED and slug_ok(inp.get("slug")):
                                 uses[b.get("id")] = (name, inp, ts)
                 elif typ == "user" and isinstance(content, list) and any(
                         isinstance(b, dict) and b.get("type") == "tool_result" for b in content):
@@ -587,7 +612,23 @@ def scan(cid, files):
                 elif typ == "user" and ts and is_human(o):
                     h = human(o, ts)
                     if h:
-                        humans.setdefault((ts, h["text"]), h)
+                        kept = humans.setdefault((ts, h["text"]), h)
+                        raw = content if isinstance(content, str) else "".join(
+                            b.get("text", "") for b in content or [] if isinstance(b, dict))
+                        if "<command-name>" in raw and o.get("uuid"):
+                            cmds[o["uuid"]] = kept
+                elif (typ == "user" and o.get("isMeta") and o.get("parentUuid") in cmds
+                      and isinstance(content, list) and o.get("uuid") not in metas):
+                    # The photos sent with a slash command come in the meta message right after it (the skill's text).
+                    metas.add(o.get("uuid"))
+                    cmds[o["parentUuid"]]["imgs"] += image_sources(content)
+                elif typ == "attachment" and ts:
+                    # A message sent while Claude was working is stored as a queued command, not as a user message.
+                    q = o.get("attachment") or {}
+                    if q.get("type") == "queued_command" and (q.get("origin") or {}).get("kind") == "human":
+                        h = human({"message": {"content": q.get("prompt")}}, parse_ts(q.get("timestamp")) or ts)
+                        if h:
+                            humans.setdefault((h["at"], h["text"]), h)
     events.sort(key=lambda e: (e.ts, e.order))
     return events, sorted(humans.values(), key=lambda h: h["at"])
 
@@ -611,7 +652,8 @@ def deep_merge(base, patch):
 
 
 def replay(events):
-    """Each document's last known state. known=False: only merged into, never read or set, so partly unknown."""
+    """Each document's last known state. known=False: partly unknown, because it was only merged into or was written
+    from a file since the last read."""
     docs = {}
     for e in events:
         if e.kind == "list":
@@ -630,6 +672,8 @@ def replay(events):
             d.update(data=strip_deletes(e.data), exists=True, known=True)
         elif e.kind in ("merge", "update"):
             d.update(data=deep_merge(d["data"], e.data), exists=True)
+        elif e.kind == "file":
+            d.update(exists=True, known=False)
         elif e.kind == "delete":
             d.update(data=None, exists=False, known=True)
         if e.version is not None:
@@ -652,7 +696,7 @@ def doc_line(path, d):
     if d.get("read") and d["how"] != "read":
         s += f", read {hm(d['read'])}"
     if not d["known"]:
-        s += "  (only merged into, never read: content partly unknown)"
+        s += "  (content partly unknown here: read it again)"
     return s
 
 
@@ -664,7 +708,8 @@ def cmd_state(a):
         print(doc_line(p, docs[p]))
     st = docs.get("app/state")
     if st and st["data"] is not None:
-        print(f"app/state current = {st['data'].get('current')!r}")
+        print(f"app/state current = {st['data'].get('current')!r}"
+              + ("" if st["known"] else "  (as of the last read; written from a file since)"))
     meta = docs.get(base)
     if meta and meta["data"]:
         m = meta["data"]
@@ -870,6 +915,24 @@ def match_messages(entries, humans):
     return matched, differ, missing, unmatched, window
 
 
+def said_elsewhere(cid, missing):
+    """Of the messages this log lacks, those that another archived cook's log holds, by that cook's id. Feedback given
+    days later stretches a cook's time span over the dishes in between."""
+    logs = {}
+    for f in COOKS.glob("*/log.json"):
+        for doc in (load(f) if f.parent.name != cid else {}).values():
+            for e in ((doc or {}).get("entries") or {}).values():
+                if isinstance(e, dict) and e.get("kind") in USER_KINDS and norm(e.get("text")):
+                    logs.setdefault(norm(e["text"]), []).append((e.get("at") or 0, f.parent.name))
+    found = {}
+    for h in missing:
+        for at, other in logs.get(norm(h["text"]), []):
+            if abs(at - h["at"]) < 300_000:
+                found.setdefault(other, []).append(h)
+                break
+    return found
+
+
 def fix_ops(cid, docs, differ, missing, matched):
     chunks = sorted((p for p in docs if p.startswith(f"cooks/{cid}/log/claude-") and docs[p]["exists"]),
                     key=lambda p: int(re.sub(r"\D", "", p.rsplit("-", 1)[1]) or 0))
@@ -917,7 +980,7 @@ def cmd_archive(a):
     chunks = sorted(p for p in docs if p.startswith(base + "/log/") and docs[p]["exists"])
     for p in chunks:
         if not docs[p]["known"]:
-            problems.append(f"{p} only merged into, never read: db_list {base}/log")
+            problems.append(f"{p} partly unknown: db_list {base}/log")
     if problems and not a.force:
         print("\nRead these first, then run archive again:")
         for x in problems:
@@ -932,6 +995,9 @@ def cmd_archive(a):
                       if isinstance(e, dict)), key=lambda x: (x[1].get("at") or 0, x[0]))
 
     matched, differ, missing, unmatched, window = match_messages(entries, humans)
+    elsewhere = said_elsewhere(cid, missing)
+    others = [h for hs in elsewhere.values() for h in hs]
+    missing = [h for h in missing if h not in others]
     folder = COOKS / cid
     target = Path(a.out) if a.out else folder
     hashes = {}
@@ -956,7 +1022,9 @@ def cmd_archive(a):
     print(f"\n{len(entries)} log entries in {len(logs)} chunk(s); {sum(len(v) for v in photos.values())} photo(s) "
           f"for {len(photos)} message(s); {len(plan)} new photo file(s)")
     print(f"user messages in the cook's time span: {len(window)}; in the log word for word: "
-          f"{len(window) - len(differ) - len(missing)}")
+          f"{len(window) - len(differ) - len(missing) - len(others)}")
+    for other, hs in sorted(elsewhere.items()):
+        print(f"  {len(hs)} more are about another dish, in the log of {other}")
     for h, (key, e, chunk) in differ:
         print(f"\nDIFFERS  {hm(h['at'])} log {chunk}/{key}")
         for line in difflib.unified_diff(norm(e.get('text')).split("\n"), h["text"].split("\n"), "log", "said",
