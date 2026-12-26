@@ -7,7 +7,10 @@ Where the facts come from:
 - **[750]**: the OL750UK Quick Start Guide.
 - **[650]**: the OL650 manuals (same SmartLid platform, no probe). Most ranges below come from here.
 
-No full OL750 booklet was readable (its pages were blocked), and no source had food cooking charts. Timings come from
+The OL750EU manual can be read page by page at
+https://manualslib.es/manual/578211/Ninja-Foodi-Smartlid-Ol750Eu.html?page=48 (found 2026-12-16; read so far:
+p. 45–46 functions, p. 47 cleaning, p. 48 troubleshooting: **[EU]** below). No SmartLid source had food cooking charts
+(older Foodis do: "Pressure times from Ninja", at the end). Timings come from
 general knowledge and from the user's own cooks ([cooking-notes.md](cooking-notes.md)).
 
 ## Controls
@@ -54,6 +57,8 @@ The ranges are from [650]. Temperatures move in 5 °C steps.
 
 - **Combi-Steam**: the steam temperature and time are automatic, and the timer starts after `PrE`. Opening the lid
   pauses cooking and can spoil the result, so open it only where a step says to check.
+  - The lid opens by the handle above the slider, and the slider stays on COMBI-STEAM: only PRESSURE locks it [650]. The
+    time left is kept [unit, 2026-12-23]; whether it goes on by itself or needs START/STOP was not noted.
   - To add time at `End`, set it with the right ▲. Added time skips the preheat; a short `PrE` can still flash, which
     is normal [unit]. Whether the countdown then starts by itself or needs START/STOP is not yet seen, so write «если
     отсчёт не пошёл — [[START/STOP]]».
@@ -74,8 +79,7 @@ The ranges are from [650]. Temperatures move in 5 °C steps.
 
 ## Pressure release
 
-Release is **automatic**; there is no valve to turn [unit]. Any manual text about turning the valve to SEAL or VENT
-does not apply to this unit. The release is picked with the dial before START:
+Release is **automatic**, picked with the dial before START:
 - **NATURAL** (default): the pot cools by itself; food keeps cooking in residual heat. It takes 10–20+ min after the
   countdown, while the display counts up. Use it for meat, big pieces and anything starchy.
 - **QUICK**: vents automatically when the time ends (a chime first). Use it for vegetables, fish and anything that
@@ -85,15 +89,32 @@ does not apply to this unit. The release is picked with the dial before START:
 - When `OPN Lid` shows, move the slider right and open the lid promptly, away from you, by the front tab. Steam leaves
   from the valve on top: never reach over it.
 
+The lid also has a **valve lever, SEAL / VENT**, on the right [unit]. Earlier versions of these notes wrongly said there
+is no valve to turn.
+- Every pressure program runs with it on SEAL; the other modes work with either [750].
+- It is loose on purpose [EU]. "Do not force valve over the ridge" [650].
+- **`OPN Lid` shows but the slider will not move**: pressure is left inside, and the lock is doing its job. Turn the
+  lever to VENT, hand in a glove and to the side, wait until the steam stops and the float valve drops [EU], open, then
+  put it back on SEAL. Holding RELEASE PRESSURE does the same [750]. Never force the slider.
+  - The user had this at least twice by 2026-12-16 and pushed the lever past SEAL instead, probably over that ridge.
+  - By the manual the lid opens as soon as `OPN Lid` shows [750], so it calls for a cleaning: the anti-clog cap inside the
+    lid after every use (turn it clockwise to take it off, press it back on), and a release valve and a float valve that
+    are not clogged [650]. If it repeats with a clean lid, try plain water (750 ml, HI 2 min) and write to Ninja support.
+
 ## Accessories
 
 - The pot always goes in first; without it the display shows `ADD POT`.
 - **2-tier reversible rack**:
   - higher position: grilling;
   - lower position: steaming and raising tins;
-  - **two levels**: rack in the lower position, the top layer dropped through its handles. Ninja uses two levels for
-    Combi-Steam meals: "lower layer first". The gap between the levels and what fits on top are not yet seen: at
-    the first two-tier cook, ask for a photo. The lower level is reached only by lifting the top layer out (gloves).
+  - **two levels** ([650] p. 8 has the drawing): the big rack in the lower position, its two hinged handles upright; the
+    small rack goes down over them, its two tall loops **up**, its flat side ears **down**. Food goes on the lower level
+    first.
+    - **Too high is the trap** [unit, 2026-12-23]: with the small rack resting on the very tops of the handles, the salmon
+      on it touched the heater when the lid closed. It probably belongs lower, on the crossbars halfway up the handles;
+      not confirmed on this unit yet.
+    - Have the user try the racks empty, with the lid closed, before anything is hot. Low food on the lower level.
+    - Without the small rack: the fish straight on the vegetables.
 - **Cook & Crisp basket**: always used with the diffuser underneath. Shake halfway when pieces overlap.
 - Small pieces that could fall through the rack go in a foil or parchment pouch.
 - The non-stick pot takes no metal utensils.
@@ -106,7 +127,7 @@ does not apply to this unit. The release is picked with the dial before START:
 | countdown | cooking |
 | `End` | time is up; Pressure then releases as set. Combi-Steam shows it for ~5 min. Long before the time is up: see "An early End" |
 | time counting **up** | keep-warm (or natural release after Pressure). Do nothing until `OPN Lid`; to change function press START/STOP |
-| `OPN Lid` | depressurised: slider right, open |
+| `OPN Lid` | depressurised: slider right, open. The slider will not move → lever to VENT, see Pressure release |
 | `SLIDE` | set the slider first |
 | `SHUT LID` / `LOCK LID` | close the lid / move the slider to PRESSURE |
 | `ADD POT` | put the pot in |
@@ -145,16 +166,78 @@ with the eggplants raw [unit].
 - The probe is very hot after cooking: take it out with an oven glove, holding the plug. Never put it or its cap in
   water or the dishwasher.
 
+## Cleaning
+
+From the unit's own manual, p. 47 [EU], read 2026-12-25. The OL650UK manual says the same about the lid.
+- Unplug it and let it cool first. The base takes only a damp cloth. The base, the probe and its cap never go under water
+  or into the dishwasher.
+- Dishwasher: the pot, the rack, the basket and its diffuser, the silicone ring. Soak what is stuck, no scouring pads.
+- By hand, with washing-up liquid: the anti-clog cap and the pressure release valve.
+- The silicone ring comes out section by section, without force. A cracked one is replaced at once.
+- **The inside of the lid and the heater**: look at them before Pressure, Steam, Slow Cook, Sear/Sauté and any Combi-Steam
+  mode. Grease or residue there calls for **steam cleaning**:
+  1. 750 ml of water in the pot, the lid closed;
+  2. slider AIR FRY / COOKER → STEAM → 30 min → START/STOP;
+  3. when it ends, open the lid: left closed, the unit goes on to KEEP WARM and the heater stays on;
+  4. unplug, let it cool down, wipe the lid inside and the heater with a wet cloth or sponge. **Do not touch the fan**;
+  5. repeat as needed.
+- The manual names no detergent, soda, brush or spray for the heater, neither allowed nor forbidden. Our own advice: no
+  abrasives and no oven sprays, because food cooks right under it. A thin dark film that no longer comes off on the
+  cloth can stay.
+- **Black smoke** while cooking: unplug at once, take the pot out only when the smoke has stopped [650].
+
 ## Rules for writing a recipe
 
 - Every program step names the slider position, the dial function, the left value, the right value and START/STOP, in
-  that order. Then it says what the display shows next (`PrE`, then a countdown from …).
+  that order. Then it says what the display shows next (`PrE`, then a countdown from …). A pressure step also says
+  «рычажок на крышке — SEAL».
 - After Pressure the next step starts with START/STOP, to leave keep-warm. After Combi-Steam, write the condition
   «время на экране идёт вверх — сначала [[START/STOP]]».
 - A timed program step starts with the cap in the probe jack and the probe out.
 - Total times and program timers include `PrE` and the release. Typical figures:
-  - pressure: 8–15 min to build (longer when full), NATURAL release 10–20 min;
-  - Combi-Steam: a few minutes of steam phase; with already hot broth, only seconds [unit].
+  - pressure: 8–15 min to build (longer when full), NATURAL release 10–20 min. With more than 1 kg of cold vegetables
+    put into a hot stew, `PrE` took 14 min [unit, 2026-12-16];
+  - Combi-Steam: ~11 min over 600 ml of cold water with 250 g of rice [unit, 2026-12-23]; with already hot broth, only
+    seconds [unit].
 - Do not leave an empty pot heating for more than 10 min. There is no frying or deep-frying under pressure, and the user
   does not fry anyway.
 - Pot, rack, basket and probe get very hot: say "прихваткой" where hands go in.
+
+## Pressure times from Ninja
+
+From the booklets of two older Foodis, read 2026-12-16. They have the same HI/LO settings, but the pressure behind them
+may differ. Not checked on this unit yet.
+With 250 ml of water:
+
+| Food | Cut | Pressure | Release |
+|---|---|---|---|
+| carrots, 500 g | peeled, 1.25 cm pieces | HI 2–3 min | quick |
+| white potatoes, 1 kg, side dish or salad | peeled, 2.5 cm cubes | HI 1–2 min | quick |
+| white potatoes, 1 kg, for mash | peeled, 2.5 cm slices | HI 6 min | quick |
+| Lancashire hot pot: 650 g floury potatoes laid over the lamb, 550 ml stock | 1 cm slices, overlapping | HI 18 min | natural 10 min, then quick |
+
+The hot pot shows that thin floury slices on top of a stew, not stirred, survive far longer than the chart time. The
+same PDFs hold the charts for meat, grains, steaming and air crisp (`pdftotext -layout`):
+[OP500EU](https://cdn.lomax.dk/image/upload/dokumenter/70181360_2.pdf),
+[OP100UK](https://shop.computerworks.ch/articledls/NJ-OP500CH/EN_OP500_1.pdf).
+
+## One-run meals from Ninja (grain in the pot, protein on the rack)
+
+Read 2026-12-23. The numbers come from other Ninja units whose program works like STEAM MEALS, steam first and then
+convection: the [Speedi Pro Meals booklet](https://images.thdstatic.com/catalog/pdfImages/1c/1c16b529-2885-4e91-ba03-e4435867df7b.pdf)
+and a [Speedi recipe](https://www.sharkninja.com/shrimp-broccoli-rice-bowl-with-a-honey-soy-sauce/REC8224.html). Tried
+here once, salmon with broccoli and rice, 2026-12-23: the result is in cooking-notes.md. You set only the convection
+time; the steam phase comes on top: ~10 min with a grain and its water in the pot, 4–8 min with just a little water.
+
+| Meal for 2–3 people | In the pot | On the rack | Set |
+|---|---|---|---|
+| salmon or shrimp with rice | 1 cup white rice (~190 g), rinsed, 2 cups water (~475 ml), ½ tbsp oil | 3 fillets, 140–230 g each, fresh or frozen | 175 °C, 12–15 min, "well done" |
+| shrimp, broccoli, jasmine rice | the same rice and water, 1 cup broccoli florets stirred in | 10 large shrimp | 175 °C, 10 min; 25 min in all |
+| chicken breasts or thighs with rice | the same | 3 pieces | 200 °C, 15–18 min |
+
+- Delicate vegetables (broccoli, cauliflower, green beans) go on the rack for the last 5–7 min, or into the base if they
+  should be soft. Hearty ones (carrot, sweet potato, sprouts) go on the rack from the start.
+- Without a grain ("Steam & Crisp", the twin of STEAM AIR FRY):
+  - salmon fillets of 170–200 g: 230 °C, 7–10 min; from frozen 10–13 min;
+  - cod fillets of 170 g: 230 °C, 9–12 min;
+  - broccoli in large florets: 205 °C, 10–15 min.

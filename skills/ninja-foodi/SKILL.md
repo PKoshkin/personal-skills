@@ -57,8 +57,9 @@ Read before acting:
    - one pot runs one program at a time, so sequence the dish. Stewing meat (Rindergulasch): pressure → Combi-Steam
      for the vegetables over its broth → a few minutes of SEAR/SAUTÉ for the sauce. Meat whose skin should crisp
      (chicken legs) never goes under pressure: STEAM AIR FRY, with the vegetables underneath;
-   - use the two-tier rack where it does not hurt the result. The lower tier can be checked only by lifting the upper
-     one out, so plan both to finish together, or put on top what needs a check or comes out first.
+   - plan for the big rack alone. The small rack on top of it sits too close to the heater: on 2026-12-23 even salmon
+     touched it and burned on. Use two tiers only once the user has closed the lid over the empty racks and there is
+     room for the food. The lower tier can then be checked only by lifting the upper one out.
 4. Put the timeline together: the longest item first, prep done while programs run, `PrE` and the pressure release
    counted in.
 5. Tell the user the plan in 3–6 lines (stages, times, why).
@@ -128,6 +129,9 @@ How to answer:
 - **An early `End`** (the countdown far from zero, the food raw): first have them check the probe jack. With the probe
   plugged in, STEAM AIR FRY runs by the probe, not by time; the cap must be in. The minutes that ran count: restart the
   same function with the rest and the same check, and look at the water. Details in device-ol750.md.
+- **Extra minutes cook the whole pot.** A step that adds time also says what to do with the rest: rice under the rack is
+  stirred and gets ~100 ml of boiling water first, whatever is done comes out. On 2026-12-23 five more minutes for the
+  salmon, without water, dried the top of the rice.
 - **Record facts as they happen** in your notes: real durations, what the display did, what worked. The next cook
   plans from them.
 - **Never rely on the probe for vegetables.** It ended programs early twice. Use the time plus the visual signs in
@@ -178,7 +182,8 @@ numbered list inside a step is fine when its actions go together:
 - **Russian, imperative, short.**
   - Device labels as on the unit, in tokens: `[[COMBI-STEAM]]`, `[[STEAM AIR FRY]]`, `[[START/STOP]]`.
   - Display texts and values as shown: `{{PrE}}`, `{{OPN Lid}}`, `{{200}}`, `{{20:00}}`.
-- **A program step**: slider → dial → left → right → START/STOP, then "и отметь шаг", so its timer starts. Its `see`
+- **A program step**: slider → dial → left → right → START/STOP, then "и отметь шаг", so its timer starts. A pressure
+  step also says «рычажок на крышке — SEAL». Its `see`
   says what the display does next and for how long.
 - **Before a timed program**: the cap is in the probe jack and the probe is out. With the probe plugged in, STEAM AIR
   FRY runs by the probe, and the time cannot be set.
